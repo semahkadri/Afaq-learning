@@ -2,7 +2,7 @@ import { Component, inject, input, output, signal, OnInit, OnDestroy, ElementRef
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of, Subscription, fromEvent } from 'rxjs';
 import { ApiService } from '@core/services/api.service';
 
@@ -37,7 +37,7 @@ interface SearchSuggestion {
         <input
           #searchInput
           type="text"
-          [placeholder]="placeholder()"
+          [placeholder]="placeholder() || ('COURSES.SEARCH_PLACEHOLDER' | translate)"
           [(ngModel)]="query"
           (ngModelChange)="onQueryChange($event)"
           (focus)="onFocus()"
@@ -45,7 +45,7 @@ interface SearchSuggestion {
           (keydown.escape)="closeSuggestions()"
           (keydown.arrowDown)="navigateSuggestion(1)"
           (keydown.arrowUp)="navigateSuggestion(-1)"
-          class="w-full py-2.5 ps-10 pe-10 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+          class="w-full py-2.5 ps-10 pe-10 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
           [class.rounded-b-none]="showSuggestions() && suggestions().length > 0"
           role="combobox"
           [attr.aria-expanded]="showSuggestions() && suggestions().length > 0"
@@ -58,7 +58,7 @@ interface SearchSuggestion {
             type="button"
             class="absolute end-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
             (click)="clearSearch()"
-            aria-label="مسح البحث"
+            [attr.aria-label]="'SEARCH.CLEAR' | translate"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -78,7 +78,7 @@ interface SearchSuggestion {
       @if (showSuggestions() && suggestions().length > 0) {
         <div
           id="search-suggestions"
-          class="absolute z-50 w-full bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700 rounded-b-xl shadow-lg max-h-80 overflow-y-auto"
+          class="absolute z-50 w-full bg-white dark:bg-slate-800 border border-t-0 border-gray-200 dark:border-slate-700 rounded-b-xl shadow-lg dark:shadow-slate-900/30 max-h-80 overflow-y-auto"
           role="listbox"
         >
           @for (suggestion of suggestions(); track suggestion.id; let i = $index) {
@@ -88,7 +88,7 @@ interface SearchSuggestion {
               [class.bg-blue-50]="i === activeSuggestionIndex()"
               [class.dark:bg-blue-900/20]="i === activeSuggestionIndex()"
               [class.hover:bg-gray-50]="i !== activeSuggestionIndex()"
-              [class.dark:hover:bg-gray-700]="i !== activeSuggestionIndex()"
+              [class.dark:hover:bg-slate-700]="i !== activeSuggestionIndex()"
               role="option"
               [attr.aria-selected]="i === activeSuggestionIndex()"
               (click)="selectSuggestion(suggestion)"
@@ -135,9 +135,9 @@ interface SearchSuggestion {
                 </p>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                   @switch (suggestion.type) {
-                    @case ('course') { دورة }
-                    @case ('instructor') { مدرّس }
-                    @case ('article') { مقال }
+                    @case ('course') { {{ 'SEARCH.TYPE_COURSE' | translate }} }
+                    @case ('instructor') { {{ 'SEARCH.TYPE_INSTRUCTOR' | translate }} }
+                    @case ('article') { {{ 'SEARCH.TYPE_ARTICLE' | translate }} }
                   }
                 </p>
               </div>
@@ -147,10 +147,10 @@ interface SearchSuggestion {
           <!-- View All Results -->
           <button
             type="button"
-            class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 border-t border-gray-100 dark:border-gray-700 transition-colors"
+            class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 border-t border-gray-100 dark:border-slate-700 transition-colors"
             (click)="onSubmit()"
           >
-            عرض جميع النتائج لـ "{{ query }}"
+            {{ 'SEARCH.VIEW_ALL_RESULTS' | translate }} "{{ query }}"
           </button>
         </div>
       }
@@ -160,10 +160,11 @@ interface SearchSuggestion {
 export class SearchBarComponent implements OnInit, OnDestroy {
   @ViewChild('searchContainer') searchContainer!: ElementRef;
 
-  placeholder = input<string>('ابحث عن دورة، مدرّس، أو موضوع...');
+  placeholder = input<string>('');
 
   searchSubmit = output<string>();
 
+  private translateService = inject(TranslateService);
   private api = inject(ApiService);
   private router = inject(Router);
   private searchSubject = new Subject<string>();

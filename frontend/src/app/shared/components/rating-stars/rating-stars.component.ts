@@ -1,17 +1,18 @@
-import { Component, input, output, computed, signal } from '@angular/core';
+import { Component, input, output, computed, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-rating-stars',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   template: `
     <div
       class="flex items-center gap-0.5"
       [class.cursor-pointer]="!readonly()"
       [class.cursor-default]="readonly()"
       [attr.role]="readonly() ? 'img' : 'slider'"
-      [attr.aria-label]="'التقييم: ' + rating() + ' من 5'"
+      [attr.aria-label]="('COURSES.RATING' | translate) + ': ' + rating() + ' / 5'"
       [attr.aria-valuenow]="rating()"
       [attr.aria-valuemin]="0"
       [attr.aria-valuemax]="5"
@@ -89,6 +90,7 @@ import { CommonModule } from '@angular/common';
   `,
 })
 export class RatingStarsComponent {
+  private translate = inject(TranslateService);
   rating = input<number>(0);
   readonly = input<boolean>(true);
   size = input<'sm' | 'md' | 'lg'>('md');

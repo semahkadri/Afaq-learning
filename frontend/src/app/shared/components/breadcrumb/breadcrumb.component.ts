@@ -18,7 +18,7 @@ export interface BreadcrumbItem {
     @if (breadcrumbs().length > 0) {
       <nav
         class="flex items-center gap-2 py-3 px-4 text-sm overflow-x-auto"
-        aria-label="مسار التنقل"
+        [attr.aria-label]="'BREADCRUMB.NAV' | translate"
       >
         <!-- Home -->
         <a

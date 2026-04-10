@@ -14,12 +14,13 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import Plyr from 'plyr';
 
 @Component({
   selector: 'app-video-player',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   template: `
     <div
       class="relative bg-black rounded-xl overflow-hidden group"
@@ -110,7 +111,7 @@ import Plyr from 'plyr';
               type="button"
               class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bg-blue-600/90 hover:bg-blue-600 text-white rounded-full shadow-xl backdrop-blur-sm transition-all duration-200 hover:scale-110"
               (click)="togglePlay()"
-              aria-label="تشغيل"
+              [attr.aria-label]="'VIDEO.PLAY' | translate"
             >
               <svg class="w-8 h-8 sm:w-10 sm:h-10 ms-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
@@ -150,7 +151,7 @@ import Plyr from 'plyr';
                 type="button"
                 class="text-white hover:text-blue-400 transition-colors"
                 (click)="togglePlay()"
-                [attr.aria-label]="isPlaying() ? 'إيقاف مؤقت' : 'تشغيل'"
+                [attr.aria-label]="isPlaying() ? ('VIDEO.PAUSE' | translate) : ('VIDEO.PLAY' | translate)"
               >
                 @if (isPlaying()) {
                   <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -169,7 +170,7 @@ import Plyr from 'plyr';
                   type="button"
                   class="text-white hover:text-blue-400 transition-colors"
                   (click)="toggleMute()"
-                  [attr.aria-label]="isMuted() ? 'إلغاء كتم الصوت' : 'كتم الصوت'"
+                  [attr.aria-label]="isMuted() ? ('VIDEO.UNMUTE' | translate) : ('VIDEO.MUTE' | translate)"
                 >
                   @if (isMuted() || volume() === 0) {
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -189,7 +190,7 @@ import Plyr from 'plyr';
                   [value]="volume()"
                   (input)="onVolumeChange($event)"
                   class="w-16 h-1 accent-blue-500 cursor-pointer hidden sm:block"
-                  aria-label="مستوى الصوت"
+                  [attr.aria-label]="'VIDEO.VOLUME' | translate"
                 />
               </div>
 
@@ -205,7 +206,7 @@ import Plyr from 'plyr';
                 type="button"
                 class="text-white hover:text-blue-400 transition-colors"
                 (click)="toggleFullscreen()"
-                aria-label="ملء الشاشة"
+                [attr.aria-label]="'VIDEO.FULLSCREEN' | translate"
               >
                 @if (isFullscreen()) {
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,6 +259,7 @@ export class VideoPlayerComponent implements AfterViewInit, OnDestroy, OnChanges
   completed = output<void>();
 
   private platformId = inject(PLATFORM_ID);
+  private translateService = inject(TranslateService);
   private player: Plyr | null = null;
   private videoEl: HTMLVideoElement | null = null;
   private completionThreshold = 0.95;

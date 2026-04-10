@@ -1,7 +1,7 @@
-import { Component, input, computed } from '@angular/core';
+import { Component, input, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RatingStarsComponent } from '@shared/components/rating-stars/rating-stars.component';
 import { TruncatePipe } from '@shared/pipes/truncate.pipe';
 import { DurationPipe } from '@shared/pipes/duration.pipe';
@@ -48,7 +48,7 @@ export interface Course {
   template: `
     <a
       [routerLink]="['/courses', course().slug]"
-      class="group block bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+      class="group block bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-600 overflow-hidden shadow-sm dark:shadow-slate-900/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
     >
       <!-- Thumbnail -->
       <div class="relative overflow-hidden aspect-video">
@@ -66,17 +66,17 @@ export interface Course {
         <div class="absolute top-3 start-3 flex flex-col gap-1.5">
           @if (course().is_free) {
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-500 text-white shadow-sm">
-              مجاني
+              {{ 'COURSES.FREE' | translate }}
             </span>
           }
           @if (course().is_featured) {
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500 text-white shadow-sm">
-              مميز
+              {{ 'COURSES.FEATURED' | translate }}
             </span>
           }
           @if (course().is_new) {
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500 text-white shadow-sm">
-              جديد
+              {{ 'COURSES.NEW' | translate }}
             </span>
           }
           @if (hasDiscount()) {
@@ -130,7 +130,7 @@ export interface Course {
               class="w-6 h-6 rounded-full object-cover"
             />
           } @else {
-            <div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center">
+            <div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-slate-600 flex items-center justify-center">
               <span class="text-[10px] font-medium text-gray-600 dark:text-gray-300">
                 {{ course().instructor.first_name.charAt(0) }}
               </span>
@@ -165,7 +165,7 @@ export interface Course {
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
             </svg>
-            {{ course().lesson_count }} درس
+            {{ course().lesson_count }} {{ 'COURSES.LESSONS' | translate }}
           </span>
         </div>
 
@@ -173,10 +173,10 @@ export interface Course {
         @if (course().is_enrolled && course().progress != null) {
           <div class="mb-3">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-medium text-gray-700 dark:text-gray-300">التقدّم</span>
+              <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ 'COURSES.PROGRESS' | translate }}</span>
               <span class="text-xs font-bold text-blue-600 dark:text-blue-400">{{ course().progress }}%</span>
             </div>
-            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
               <div
                 class="h-full rounded-full transition-all duration-500"
                 [style.width.%]="course().progress"
@@ -190,28 +190,28 @@ export interface Course {
         }
 
         <!-- Price -->
-        <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700">
+        <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-slate-700">
           @if (course().is_enrolled) {
             <span class="inline-flex items-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
-              مسجّل
+              {{ 'COURSES.ENROLLED' | translate }}
             </span>
           } @else if (course().is_free) {
-            <span class="text-lg font-bold text-green-600 dark:text-green-400">مجاني</span>
+            <span class="text-lg font-bold text-green-600 dark:text-green-400">{{ 'COURSES.FREE' | translate }}</span>
           } @else {
             <div class="flex items-center gap-2">
               @if (hasDiscount()) {
                 <span class="text-lg font-bold text-gray-900 dark:text-white">
-                  {{ course().discount_price | number:'1.2-2' }} د.ت
+                  {{ course().discount_price | number:'1.2-2' }} {{ 'COURSES.CURRENCY_TND' | translate }}
                 </span>
                 <span class="text-sm text-gray-400 line-through">
-                  {{ course().price | number:'1.2-2' }} د.ت
+                  {{ course().price | number:'1.2-2' }} {{ 'COURSES.CURRENCY_TND' | translate }}
                 </span>
               } @else {
                 <span class="text-lg font-bold text-gray-900 dark:text-white">
-                  {{ course().price | number:'1.2-2' }} د.ت
+                  {{ course().price | number:'1.2-2' }} {{ 'COURSES.CURRENCY_TND' | translate }}
                 </span>
               }
             </div>
@@ -231,6 +231,7 @@ export interface Course {
   `,
 })
 export class CourseCardComponent {
+  private translate = inject(TranslateService);
   course = input.required<Course>();
 
   instructorName = computed(() => {
@@ -250,12 +251,13 @@ export class CourseCardComponent {
   });
 
   levelLabel = computed(() => {
-    const labels: Record<string, string> = {
-      beginner: 'مبتدئ',
-      intermediate: 'متوسط',
-      advanced: 'متقدم',
+    const keys: Record<string, string> = {
+      beginner: 'COURSES.LEVEL_BEGINNER',
+      intermediate: 'COURSES.LEVEL_INTERMEDIATE',
+      advanced: 'COURSES.LEVEL_ADVANCED',
     };
-    return labels[this.course().level] || this.course().level;
+    const key = keys[this.course().level];
+    return key ? this.translate.instant(key) : this.course().level;
   });
 
   levelBadgeClass = computed(() => {

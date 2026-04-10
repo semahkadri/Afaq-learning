@@ -20,13 +20,13 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
     SearchBarComponent,
   ],
   template: `
-    <header class="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-50 border-b border-gray-100 dark:border-gray-800">
+    <header class="bg-white dark:bg-slate-800 shadow-sm dark:shadow-slate-900/30 sticky top-0 z-50 border-b border-gray-100 dark:border-slate-700">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-[72px]">
 
           <!-- Logo -->
           <a routerLink="/" class="flex items-center gap-2 flex-shrink-0">
-            <div class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center shadow-md shadow-teal-200 dark:shadow-teal-900/40">
+            <div class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center shadow-md shadow-teal-200 dark:shadow-teal-900/50">
               <span class="text-white font-bold text-xl">آ</span>
             </div>
             <span class="text-xl font-bold text-gray-900 dark:text-white hidden sm:block">
@@ -79,9 +79,9 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <!-- Search Toggle (Mobile) -->
             <button
               type="button"
-              class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200"
+              class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-all duration-200"
               (click)="toggleMobileSearch()"
-              aria-label="بحث"
+              [attr.aria-label]="'BUTTONS.SEARCH' | translate"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -92,7 +92,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <div class="relative" #langContainer>
               <button
                 type="button"
-                class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200"
+                class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-all duration-200"
                 (click)="toggleLangMenu()"
                 [attr.aria-expanded]="langMenuOpen()"
               >
@@ -103,7 +103,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
               </button>
 
               @if (langMenuOpen()) {
-                <div class="absolute top-full end-0 mt-1 w-36 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg overflow-hidden z-50">
+                <div class="absolute top-full end-0 mt-1 w-36 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-600 rounded-xl shadow-lg dark:shadow-slate-900/30 overflow-hidden z-50">
                   @for (lang of languages; track lang.code) {
                     <button
                       type="button"
@@ -115,7 +115,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
                       [class.text-gray-700]="currentLang() !== lang.code"
                       [class.dark:text-gray-300]="currentLang() !== lang.code"
                       [class.hover:bg-gray-50]="currentLang() !== lang.code"
-                      [class.dark:hover:bg-gray-700]="currentLang() !== lang.code"
+                      [class.dark:hover:bg-slate-700]="currentLang() !== lang.code"
                       (click)="switchLanguage(lang.code)"
                     >
                       <span class="text-base">{{ lang.flag }}</span>
@@ -134,7 +134,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
               <div class="relative" #userMenuContainer>
                 <button
                   type="button"
-                  class="flex items-center gap-2 p-1 sm:p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
+                  class="flex items-center gap-2 p-1 sm:p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition-all duration-200"
                   (click)="toggleUserMenu()"
                   [attr.aria-expanded]="userMenuOpen()"
                 >
@@ -154,15 +154,15 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
                   <span class="hidden md:block text-sm font-medium text-gray-700 dark:text-gray-300 max-w-[100px] truncate">
                     {{ auth.user()?.first_name }}
                   </span>
-                  <svg class="hidden md:block w-4 h-4 text-gray-400 transition-transform duration-200" [class.rotate-180]="userMenuOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="hidden md:block w-4 h-4 text-gray-400 dark:text-gray-500 transition-transform duration-200" [class.rotate-180]="userMenuOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                   </svg>
                 </button>
 
                 @if (userMenuOpen()) {
-                  <div class="absolute top-full end-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-50">
+                  <div class="absolute top-full end-0 mt-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-600 py-2 z-50">
                     <!-- User Info Header -->
-                    <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-700">
+                    <div class="px-4 py-3 border-b border-gray-100 dark:border-slate-700">
                       <p class="text-sm font-semibold text-gray-900 dark:text-white">
                         {{ auth.user()?.first_name }} {{ auth.user()?.last_name }}
                       </p>
@@ -176,48 +176,48 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
                       <a
                         routerLink="/dashboard"
                         (click)="closeUserMenu()"
-                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
                       >
-                        <svg class="w-4.5 h-4.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4.5 h-4.5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
                         </svg>
-                        {{ 'USER_MENU.DASHBOARD' | translate }}
+                        {{ 'NAV.DASHBOARD' | translate }}
                       </a>
                       <a
                         routerLink="/student/my-courses"
                         (click)="closeUserMenu()"
-                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
                       >
-                        <svg class="w-4.5 h-4.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4.5 h-4.5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
-                        {{ 'USER_MENU.MY_COURSES' | translate }}
+                        {{ 'NAV.MY_COURSES' | translate }}
                       </a>
                       <a
                         routerLink="/student/certificates"
                         (click)="closeUserMenu()"
-                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
                       >
-                        <svg class="w-4.5 h-4.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4.5 h-4.5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                         </svg>
-                        {{ 'USER_MENU.CERTIFICATES' | translate }}
+                        {{ 'NAV.CERTIFICATES' | translate }}
                       </a>
                       <a
                         routerLink="/student/settings"
                         (click)="closeUserMenu()"
-                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
                       >
-                        <svg class="w-4.5 h-4.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4.5 h-4.5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
-                        {{ 'USER_MENU.SETTINGS' | translate }}
+                        {{ 'NAV.SETTINGS' | translate }}
                       </a>
                     </div>
 
                     <!-- Logout -->
-                    <div class="border-t border-gray-100 dark:border-gray-700 pt-1">
+                    <div class="border-t border-gray-100 dark:border-slate-700 pt-1">
                       <button
                         type="button"
                         (click)="logout()"
@@ -226,7 +226,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
                         <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
-                        {{ 'USER_MENU.LOGOUT' | translate }}
+                        {{ 'AUTH.LOGOUT' | translate }}
                       </button>
                     </div>
                   </div>
@@ -236,7 +236,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
               <!-- Login/Register Buttons -->
               <a
                 routerLink="/auth/login"
-                class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200"
+                class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-slate-600 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-700 transition-all duration-200"
               >
                 {{ 'AUTH.LOGIN' | translate }}
               </a>
@@ -251,10 +251,10 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <!-- Mobile Hamburger Menu -->
             <button
               type="button"
-              class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200"
+              class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-all duration-200"
               (click)="toggleMobileMenu()"
               [attr.aria-expanded]="mobileMenuOpen()"
-              aria-label="القائمة الرئيسية"
+              [attr.aria-label]="'NAV.MAIN_MENU' | translate"
             >
               @if (mobileMenuOpen()) {
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -272,20 +272,20 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
 
       <!-- Mobile Search (collapsible) -->
       @if (mobileSearchOpen()) {
-        <div class="lg:hidden border-t border-gray-100 dark:border-gray-800 px-4 py-3 bg-gray-50 dark:bg-gray-900/50">
+        <div class="lg:hidden border-t border-gray-100 dark:border-slate-700 px-4 py-3 bg-gray-50 dark:bg-slate-900/50">
           <app-search-bar />
         </div>
       }
 
       <!-- Mobile Menu -->
       @if (mobileMenuOpen()) {
-        <div class="lg:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg">
+        <div class="lg:hidden border-t border-gray-100 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
           <nav class="container mx-auto px-4 py-4 flex flex-col gap-1">
             <a
               routerLink="/"
               routerLinkActive="text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 font-semibold"
               [routerLinkActiveOptions]="{ exact: true }"
-              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl font-medium transition-colors"
+              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-xl font-medium transition-colors"
               (click)="closeMobileMenu()"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,7 +296,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <a
               routerLink="/courses"
               routerLinkActive="text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 font-semibold"
-              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl font-medium transition-colors"
+              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-xl font-medium transition-colors"
               (click)="closeMobileMenu()"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -307,7 +307,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <a
               routerLink="/blog"
               routerLinkActive="text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 font-semibold"
-              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl font-medium transition-colors"
+              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-xl font-medium transition-colors"
               (click)="closeMobileMenu()"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -318,7 +318,7 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             <a
               routerLink="/live"
               routerLinkActive="text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 font-semibold"
-              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl font-medium transition-colors"
+              class="flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-xl font-medium transition-colors"
               (click)="closeMobileMenu()"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -328,10 +328,10 @@ import { SearchBarComponent } from '@shared/components/search-bar/search-bar.com
             </a>
 
             @if (!auth.authenticated()) {
-              <div class="flex flex-col gap-2 pt-4 mt-2 border-t border-gray-100 dark:border-gray-800">
+              <div class="flex flex-col gap-2 pt-4 mt-2 border-t border-gray-100 dark:border-slate-700">
                 <a
                   routerLink="/auth/login"
-                  class="flex items-center justify-center px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                  class="flex items-center justify-center px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-slate-600 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
                   (click)="closeMobileMenu()"
                 >
                   {{ 'AUTH.LOGIN' | translate }}

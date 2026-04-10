@@ -1,25 +1,26 @@
 import { Component, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-pagination',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   template: `
     @if (totalPages() > 1) {
       <nav
         class="flex items-center justify-center gap-1 sm:gap-2 py-4"
         role="navigation"
-        aria-label="التنقل بين الصفحات"
+        [attr.aria-label]="'UI.PAGINATION_NAV' | translate"
         dir="ltr"
       >
         <!-- Previous Button -->
         <button
           type="button"
-          class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 transition-all duration-200 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-gray-300"
+          class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 transition-all duration-200 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-gray-300"
           [disabled]="currentPage() === 1"
           (click)="goToPage(currentPage() - 1)"
-          aria-label="الصفحة السابقة"
+          [attr.aria-label]="'UI.PREV_PAGE' | translate"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -38,9 +39,9 @@ import { CommonModule } from '@angular/common';
               class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-sm font-medium transition-all duration-200"
               [class]="page === currentPage()
                 ? 'bg-blue-600 text-white shadow-md shadow-blue-200 dark:shadow-blue-900/50'
-                : 'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600'"
+                : 'border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600'"
               [attr.aria-current]="page === currentPage() ? 'page' : null"
-              [attr.aria-label]="'صفحة ' + page"
+              [attr.aria-label]="('UI.PAGE' | translate) + ' ' + page"
               (click)="goToPage(page)"
             >
               {{ page }}
@@ -51,10 +52,10 @@ import { CommonModule } from '@angular/common';
         <!-- Next Button -->
         <button
           type="button"
-          class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 transition-all duration-200 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-gray-300"
+          class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 transition-all duration-200 hover:bg-blue-50 hover:border-blue-300 dark:hover:bg-blue-900/30 dark:hover:border-blue-600 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-gray-300"
           [disabled]="currentPage() === totalPages()"
           (click)="goToPage(currentPage() + 1)"
-          aria-label="الصفحة التالية"
+          [attr.aria-label]="'UI.NEXT_PAGE' | translate"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>

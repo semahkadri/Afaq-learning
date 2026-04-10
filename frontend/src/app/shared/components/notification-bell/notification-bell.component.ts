@@ -15,9 +15,9 @@ import { TimeAgoPipe } from '@shared/pipes/time-ago.pipe';
       <!-- Bell Button -->
       <button
         type="button"
-        class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200"
+        class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-full transition-all duration-200"
         (click)="toggleDropdown()"
-        aria-label="الإشعارات"
+        [attr.aria-label]="'NOTIFICATIONS.TITLE' | translate"
         [attr.aria-expanded]="isOpen()"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -28,7 +28,7 @@ import { TimeAgoPipe } from '@shared/pipes/time-ago.pipe';
         <!-- Unread Badge -->
         @if (notificationService.unreadCount() > 0) {
           <span
-            class="absolute -top-0.5 -end-0.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-red-500 rounded-full ring-2 ring-white dark:ring-gray-900 animate-pulse"
+            class="absolute -top-0.5 -end-0.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-red-500 rounded-full ring-2 ring-white dark:ring-slate-900 animate-pulse"
           >
             {{ notificationService.unreadCount() > 99 ? '99+' : notificationService.unreadCount() }}
           </span>
@@ -38,20 +38,20 @@ import { TimeAgoPipe } from '@shared/pipes/time-ago.pipe';
       <!-- Dropdown -->
       @if (isOpen()) {
         <div
-          class="absolute top-full end-0 mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 z-50 overflow-hidden"
+          class="absolute top-full end-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-800 rounded-xl shadow-xl dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-600 z-50 overflow-hidden"
           role="dialog"
-          aria-label="الإشعارات"
+          [attr.aria-label]="'NOTIFICATIONS.TITLE' | translate"
         >
           <!-- Header -->
-          <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white">الإشعارات</h3>
+          <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-slate-700">
+            <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ 'NOTIFICATIONS.TITLE' | translate }}</h3>
             @if (notificationService.unreadCount() > 0) {
               <button
                 type="button"
                 class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors"
                 (click)="markAllRead()"
               >
-                تعيين الكل كمقروء
+                {{ 'NOTIFICATIONS.MARK_ALL_READ' | translate }}
               </button>
             }
           </div>
@@ -64,13 +64,13 @@ import { TimeAgoPipe } from '@shared/pipes/time-ago.pipe';
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                     d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                 </svg>
-                <p class="text-sm text-gray-500 dark:text-gray-400">لا توجد إشعارات</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'NOTIFICATIONS.NO_NOTIFICATIONS' | translate }}</p>
               </div>
             } @else {
               @for (notification of notificationService.notifications(); track notification.id) {
                 <button
                   type="button"
-                  class="flex items-start gap-3 w-full px-4 py-3 text-start transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                  class="flex items-start gap-3 w-full px-4 py-3 text-start transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-slate-700/50"
                   [class.bg-blue-50]="!notification.is_read"
                   [class.dark:bg-blue-900/10]="!notification.is_read"
                   (click)="onNotificationClick(notification)"
@@ -125,13 +125,13 @@ import { TimeAgoPipe } from '@shared/pipes/time-ago.pipe';
 
           <!-- Footer -->
           @if (notificationService.notifications().length > 0) {
-            <div class="border-t border-gray-100 dark:border-gray-700">
+            <div class="border-t border-gray-100 dark:border-slate-700">
               <a
                 routerLink="/notifications"
-                class="flex items-center justify-center py-3 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                class="flex items-center justify-center py-3 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors"
                 (click)="closeDropdown()"
               >
-                عرض جميع الإشعارات
+                {{ 'BUTTONS.VIEW_ALL' | translate }}
               </a>
             </div>
           }
@@ -186,7 +186,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
       message: 'bg-purple-100 dark:bg-purple-900/40',
       live: 'bg-red-100 dark:bg-red-900/40',
     };
-    return map[type] || 'bg-gray-100 dark:bg-gray-700';
+    return map[type] || 'bg-gray-100 dark:bg-slate-700';
   }
 
   getIconColor(type: string): string {
