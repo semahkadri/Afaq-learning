@@ -22,7 +22,8 @@
     "CERTIFICATES": "Certificates",
     "SETTINGS": "Settings",
     "HELP": "Help",
-    "FAQ": "FAQ"
+    "FAQ": "FAQ",
+    "MAIN_MENU": "Main menu"
   },
   "AUTH": {
     "LOGIN": "Log In",
@@ -123,7 +124,10 @@
     "SHARE": "Share",
     "WISHLIST": "Wishlist",
     "LAST_UPDATED": "Last Updated",
-    "TOTAL_ENROLLED": "Total Enrolled"
+    "TOTAL_ENROLLED": "Total Enrolled",
+    "FEATURED": "Featured",
+    "NEW": "New",
+    "ENROLLED": "Enrolled"
   },
   "DASHBOARD": {
     "WELCOME": "Welcome, {{name}}",
@@ -203,6 +207,8 @@
   "CART": {
     "TITLE": "Shopping Cart",
     "EMPTY": "Your cart is empty",
+    "EMPTY_TITLE": "Your cart is empty",
+    "EMPTY_SUBTITLE": "Browse courses and choose what suits you",
     "EMPTY_MESSAGE": "You haven't added any courses yet. Browse available courses and start your learning journey",
     "BROWSE_COURSES": "Browse Courses",
     "ITEM": "item",
@@ -211,13 +217,17 @@
     "SUBTOTAL": "Subtotal",
     "DISCOUNT": "Discount",
     "TOTAL": "Total",
+    "CURRENCY": "TND",
     "COUPON_CODE": "Coupon Code",
+    "COUPON_PLACEHOLDER": "Discount code",
+    "APPLY": "Apply",
     "APPLY_COUPON": "Apply Coupon",
     "REMOVE_COUPON": "Remove Coupon",
     "COUPON_APPLIED": "Coupon applied successfully",
     "INVALID_COUPON": "Invalid coupon code",
     "PROCEED_CHECKOUT": "Proceed to Checkout",
-    "CHECKOUT": "Checkout"
+    "CHECKOUT": "Checkout",
+    "ORDER_SUMMARY": "Order Summary"
   },
   "PAYMENT": {
     "TITLE": "Payment",
@@ -288,6 +298,55 @@
     "OFFLINE": "Offline",
     "LAST_SEEN": "Last seen"
   },
+  "FORUM": {
+    "TITLE": "Forum",
+    "SUBTITLE": "Discuss and share knowledge with the AFAQ community",
+    "NEW_THREAD": "New Thread",
+    "CREATE_THREAD": "Create New Thread",
+    "THREAD_TITLE": "Thread Title",
+    "THREAD_TITLE_PLACEHOLDER": "Write the thread title...",
+    "CONTENT": "Content",
+    "CONTENT_PLACEHOLDER": "Write the thread content...",
+    "COURSE_OPTIONAL": "Course (optional)",
+    "NO_COURSE": "No specific course",
+    "PUBLISH": "Publish Thread",
+    "CANCEL": "Cancel",
+    "FILTER_BY_COURSE": "Filter by course:",
+    "ALL_THREADS": "All Threads",
+    "NO_THREADS": "No threads found",
+    "BE_FIRST": "Be the first to start a discussion in the forum"
+  },
+  "MESSAGING": {
+    "TITLE": "Messages",
+    "NEW_CONVERSATION": "New Conversation",
+    "EMAIL_PLACEHOLDER": "User email address...",
+    "CREATE": "Create",
+    "TYPE_MESSAGE": "Type your message...",
+    "SEND": "Send",
+    "SELECT_CONVERSATION": "Select a conversation to start messaging"
+  },
+  "CHECKOUT_SUCCESS": {
+    "TITLE": "Payment Successful!",
+    "SUBTITLE": "Thank you! Your payment has been confirmed and you can now start learning",
+    "ORDER_DETAILS": "Order Details",
+    "ORDER_NUMBER": "Order Number",
+    "COURSE": "Course",
+    "AMOUNT_PAID": "Amount Paid",
+    "PAYMENT_DATE": "Payment Date",
+    "CONFIRMED": "Payment confirmed. You will find the course in your courses list.",
+    "GO_TO_COURSES": "Go to My Courses",
+    "BROWSE_MORE": "Browse More Courses",
+    "EMAIL_NOTE": "A payment confirmation has been sent to your email. If you can't find it, check your spam folder."
+  },
+  "SESSION_ROOM": {
+    "LIVE": "Live",
+    "PARTICIPANTS": "Participants",
+    "LEAVE": "Leave",
+    "TYPE_MESSAGE": "Type your message...",
+    "SEND": "Send",
+    "INSTRUCTOR": "Instructor",
+    "STUDENT": "Student"
+  },
   "LIVE": {
     "SESSIONS": "Live Sessions",
     "UPCOMING": "Upcoming Sessions",
@@ -302,7 +361,15 @@
     "UNMUTE": "Unmute",
     "SHARE_SCREEN": "Share Screen",
     "CHAT": "Chat",
-    "RECORDING": "Recording"
+    "RECORDING": "Recording",
+    "UPCOMING_TITLE": "Upcoming Live Sessions",
+    "NO_SESSIONS": "No upcoming sessions",
+    "NO_SESSIONS_DESC": "Live sessions will be displayed here when scheduled.",
+    "LIVE_NOW": "Live Now",
+    "SCHEDULED": "Scheduled",
+    "MINUTES": "minutes",
+    "JOIN_NOW": "Join Now",
+    "ADD_TO_CALENDAR": "Add to Calendar"
   },
   "BLOG": {
     "TITLE": "Blog",
@@ -313,7 +380,30 @@
     "LEAVE_COMMENT": "Leave a Comment",
     "RELATED_ARTICLES": "Related Articles",
     "CATEGORIES": "Blog Categories",
-    "SEARCH_ARTICLES": "Search articles..."
+    "SEARCH_ARTICLES": "Search articles...",
+    "HERO_TITLE": "Educational Blog",
+    "HERO_SUBTITLE": "Articles and educational tips from the best experts",
+    "SEARCH_PLACEHOLDER": "Search for an article...",
+    "ALL": "All",
+    "MINUTES_READ": "min read",
+    "NO_ARTICLES": "No articles found",
+    "TRY_OTHER_SEARCH": "Try searching with different keywords",
+    "VIEWS": "views",
+    "LOADING": "Loading...",
+    "LOAD_MORE": "Load More"
+  },
+  "ARTICLE": {
+    "BACK_TO_BLOG": "Back to Blog",
+    "MINUTES_READ": "min read",
+    "VIEWS": "views",
+    "SHARE": "Share Article",
+    "COMMENTS": "Comments",
+    "ADD_COMMENT": "Add your comment...",
+    "POST_COMMENT": "Post Comment",
+    "LOGIN_TO_COMMENT": "Log in to add a comment",
+    "LOGIN": "Log In",
+    "RELATED": "Related Articles",
+    "MINUTES": "minutes"
   },
   "CERTIFICATES": {
     "TITLE": "Certificates",
@@ -391,6 +481,7 @@
     "LAST_PAGE": "Last Page",
     "NEXT_PAGE": "Next Page",
     "PREV_PAGE": "Previous Page",
+    "PAGINATION_NAV": "Page navigation",
     "CONFIRM_DELETE": "Are you sure you want to delete?",
     "CONFIRM_ACTION": "Are you sure you want to proceed?",
     "SUCCESS": "Success",
@@ -416,7 +507,14 @@
     "FOLLOW_US": "Follow Us",
     "NEWSLETTER": "Newsletter",
     "NEWSLETTER_PLACEHOLDER": "Enter your email",
-    "SUBSCRIBE": "Subscribe"
+    "NEWSLETTER_DESC": "Get the latest courses and offers directly in your inbox",
+    "SUBSCRIBE": "Subscribe",
+    "DOWNLOAD_APP": "Download the App",
+    "AVAILABLE_ON": "Available on",
+    "EXPLORE_ON": "Explore on",
+    "COOKIES": "Cookie Policy",
+    "MADE_WITH": "Made with",
+    "IN_TUNISIA": "in Tunisia"
   },
   "HOME": {
     "HERO_TITLE": "Expand Your Horizons with AFAQ",
@@ -438,6 +536,32 @@
     "BECOME_INSTRUCTOR": "Become an Instructor",
     "BECOME_INSTRUCTOR_DESC": "Share your knowledge and earn money by teaching thousands of people"
   },
+  "ABOUT": {
+    "HERO_TITLE": "About Us",
+    "HERO_SUBTITLE": "AFAQ is a leading Tunisian educational platform aimed at empowering everyone to access high-quality education in Arabic",
+    "MISSION_TITLE": "Our Mission",
+    "MISSION_DESC": "We strive to provide a comprehensive digital learning environment that connects teachers and learners in Tunisia and the Arab world. We believe that quality education is a right for all, and we work to deliver educational content that meets the needs of the Tunisian and Arab job markets.",
+    "VISION_TITLE": "Our Vision",
+    "VISION_DESC": "To become the leading educational platform in Tunisia and the Arab region, where every learner finds what they need to develop their skills and build their career. We aspire to transform digital education into an interactive, enjoyable, and fruitful experience.",
+    "STATS_TITLE": "AFAQ in Numbers",
+    "STAT_INSTRUCTORS": "Instructors & Trainers",
+    "STAT_STUDENTS": "Students & Learners",
+    "STAT_COURSES": "Courses",
+    "STAT_CERTIFICATES": "Certificates Granted",
+    "TEAM_TITLE": "Our Team",
+    "TEAM_SUBTITLE": "A diverse team of education and technology specialists working to deliver the best learning experience",
+    "VALUES_TITLE": "Our Values",
+    "VALUE_QUALITY_TITLE": "Education Quality",
+    "VALUE_QUALITY_DESC": "We are committed to delivering high-quality educational content reviewed by specialized experts",
+    "VALUE_INCLUSIVITY_TITLE": "Inclusivity",
+    "VALUE_INCLUSIVITY_DESC": "We believe in everyone's right to learn and work to make education accessible at affordable prices",
+    "VALUE_INNOVATION_TITLE": "Innovation",
+    "VALUE_INNOVATION_DESC": "We use the latest technologies to deliver an interactive and innovative learning experience",
+    "CTA_TITLE": "Join the AFAQ Community Today",
+    "CTA_SUBTITLE": "Whether you are a learner or a teacher, we welcome you to our growing educational community",
+    "CTA_REGISTER": "Register for Free",
+    "CTA_CONTACT": "Contact Us"
+  },
   "CONTACT": {
     "TITLE": "Contact Us",
     "NAME": "Full Name",
@@ -446,7 +570,28 @@
     "MESSAGE": "Message",
     "SEND": "Send",
     "SUCCESS_MESSAGE": "Your message has been sent successfully, we will get back to you soon",
-    "MAP_TITLE": "Our Location"
+    "MAP_TITLE": "Our Location",
+    "HERO_TITLE": "Contact Us",
+    "HERO_SUBTITLE": "We are happy to hear from you. Our team is ready to answer all your inquiries",
+    "FORM_TITLE": "Send Us a Message",
+    "SUCCESS_MSG": "Your message has been sent successfully. We will get back to you soon.",
+    "ERROR_MSG": "An error occurred while sending the message. Please try again.",
+    "LABEL_NAME": "Full Name",
+    "PLACEHOLDER_NAME": "Enter your name",
+    "LABEL_EMAIL": "Email Address",
+    "LABEL_SUBJECT": "Subject",
+    "PLACEHOLDER_SUBJECT": "Message subject",
+    "LABEL_MESSAGE": "Message",
+    "PLACEHOLDER_MESSAGE": "Write your message here...",
+    "SUBMIT_BTN": "Send Message",
+    "INFO_TITLE": "Contact Information",
+    "INFO_EMAIL": "Email",
+    "INFO_PHONE": "Phone",
+    "INFO_ADDRESS": "Address",
+    "ADDRESS_VALUE": "Habib Bourguiba Street, Tunis 1000, Tunisia",
+    "FOLLOW_US": "Follow Us",
+    "MAP_LABEL": "Map Location - Tunis",
+    "MAP_STREET": "Habib Bourguiba Street"
   },
   "TIME": {
     "JUST_NOW": "Just now",
@@ -455,5 +600,24 @@
     "DAYS_AGO": "{{count}} days ago",
     "WEEKS_AGO": "{{count}} weeks ago",
     "MONTHS_AGO": "{{count}} months ago"
+  },
+  "BREADCRUMB": {
+    "HOME": "Home",
+    "NAV": "Breadcrumb navigation"
+  },
+  "SEARCH": {
+    "CLEAR": "Clear search",
+    "TYPE_COURSE": "Course",
+    "TYPE_INSTRUCTOR": "Instructor",
+    "TYPE_ARTICLE": "Article",
+    "VIEW_ALL_RESULTS": "View all results for"
+  },
+  "VIDEO": {
+    "PLAY": "Play",
+    "PAUSE": "Pause",
+    "MUTE": "Mute",
+    "UNMUTE": "Unmute",
+    "VOLUME": "Volume",
+    "FULLSCREEN": "Fullscreen"
   }
 }
