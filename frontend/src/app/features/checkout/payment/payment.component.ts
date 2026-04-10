@@ -30,24 +30,24 @@ interface CouponResult {
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, TranslateModule],
   template: `
-    <div class="bg-gray-50 min-h-screen py-8">
+    <div class="bg-gray-50 dark:bg-slate-900 min-h-screen py-8">
       <div class="container mx-auto px-4 max-w-5xl">
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">إتمام الدفع</h1>
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-8">{{ 'CHECKOUT.TITLE' | translate }}</h1>
 
         <div class="grid lg:grid-cols-3 gap-8">
           <!-- Payment Methods -->
           <div class="lg:col-span-2 space-y-6">
             <!-- Order Items -->
-            <div class="bg-white rounded-2xl shadow-sm p-6">
-              <h2 class="text-lg font-bold text-gray-900 mb-4">ملخص الطلب</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 p-6">
+              <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">{{ 'CHECKOUT.ORDER_SUMMARY' | translate }}</h2>
               @if (loading()) {
                 <div class="space-y-4">
                   @for (i of [1, 2]; track i) {
                     <div class="flex gap-4 animate-pulse">
-                      <div class="w-20 h-16 bg-gray-200 rounded-lg"></div>
+                      <div class="w-20 h-16 bg-gray-200 dark:bg-slate-700 rounded-lg"></div>
                       <div class="flex-1 space-y-2">
-                        <div class="h-4 bg-gray-200 rounded w-3/4"></div>
-                        <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+                        <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-3/4"></div>
+                        <div class="h-3 bg-gray-200 dark:bg-slate-700 rounded w-1/2"></div>
                       </div>
                     </div>
                   }
@@ -55,19 +55,19 @@ interface CouponResult {
               } @else {
                 <div class="space-y-4">
                   @for (item of cartItems(); track item.id) {
-                    <div class="flex items-center gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                    <div class="flex items-center gap-4 pb-4 border-b border-gray-100 dark:border-slate-700 last:border-0 last:pb-0">
                       <img [src]="item.course.thumbnail" [alt]="item.course.title"
                            class="w-20 h-16 rounded-lg object-cover flex-shrink-0">
                       <div class="flex-1 min-w-0">
-                        <h3 class="font-medium text-gray-900 text-sm truncate">{{ item.course.title }}</h3>
-                        <p class="text-xs text-gray-500">
+                        <h3 class="font-medium text-gray-900 dark:text-white text-sm truncate">{{ item.course.title }}</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
                           {{ item.course.instructor.first_name }} {{ item.course.instructor.last_name }}
                         </p>
                       </div>
                       <div class="text-left flex-shrink-0">
-                        <div class="font-bold text-gray-900">{{ item.course.price }} د.ت</div>
+                        <div class="font-bold text-gray-900 dark:text-white">{{ item.course.price }} {{ 'COMMON.CURRENCY' | translate }}</div>
                         @if (item.course.original_price && item.course.original_price > item.course.price) {
-                          <div class="text-xs text-gray-400 line-through">{{ item.course.original_price }} د.ت</div>
+                          <div class="text-xs text-gray-400 dark:text-gray-500 line-through">{{ item.course.original_price }} {{ 'COMMON.CURRENCY' | translate }}</div>
                         }
                       </div>
                     </div>
@@ -77,22 +77,22 @@ interface CouponResult {
             </div>
 
             <!-- Payment Method Selection -->
-            <div class="bg-white rounded-2xl shadow-sm p-6">
-              <h2 class="text-lg font-bold text-gray-900 mb-6">طريقة الدفع</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 p-6">
+              <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-6">{{ 'CHECKOUT.PAYMENT_METHOD' | translate }}</h2>
               <div class="grid grid-cols-2 gap-4">
                 @for (method of paymentMethods; track method.id) {
                   <button (click)="selectedMethod.set(method.id)"
                           class="flex items-center gap-3 p-4 border-2 rounded-xl transition-all"
                           [class]="selectedMethod() === method.id
-                            ? 'border-blue-600 bg-blue-50'
-                            : 'border-gray-200 hover:border-blue-300'">
+                            ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20'
+                            : 'border-gray-200 dark:border-slate-600 hover:border-blue-300 dark:hover:border-blue-500'">
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center text-2xl"
                          [class]="method.bgColor">
                       {{ method.icon }}
                     </div>
                     <div class="text-right">
-                      <div class="font-medium text-gray-900 text-sm">{{ method.name }}</div>
-                      <div class="text-xs text-gray-500">{{ method.desc }}</div>
+                      <div class="font-medium text-gray-900 dark:text-white text-sm">{{ method.name }}</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">{{ method.desc }}</div>
                     </div>
                   </button>
                 }
@@ -100,24 +100,24 @@ interface CouponResult {
 
               <!-- Stripe Card Form -->
               @if (selectedMethod() === 'stripe') {
-                <div class="mt-6 space-y-4 border-t border-gray-100 pt-6">
+                <div class="mt-6 space-y-4 border-t border-gray-100 dark:border-slate-700 pt-6">
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">رقم البطاقة</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ 'CHECKOUT.CARD_NUMBER' | translate }}</label>
                     <input type="text" [(ngModel)]="cardNumber"
-                           class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+                           class="w-full px-4 py-3 border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
                            placeholder="XXXX XXXX XXXX XXXX" dir="ltr" maxlength="19">
                   </div>
                   <div class="grid grid-cols-2 gap-4">
                     <div>
-                      <label class="block text-sm font-medium text-gray-700 mb-2">تاريخ الانتهاء</label>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ 'CHECKOUT.EXPIRY_DATE' | translate }}</label>
                       <input type="text" [(ngModel)]="cardExpiry"
-                             class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+                             class="w-full px-4 py-3 border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
                              placeholder="MM/YY" dir="ltr" maxlength="5">
                     </div>
                     <div>
-                      <label class="block text-sm font-medium text-gray-700 mb-2">CVC</label>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">CVC</label>
                       <input type="text" [(ngModel)]="cardCvc"
-                             class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+                             class="w-full px-4 py-3 border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
                              placeholder="XXX" dir="ltr" maxlength="4">
                     </div>
                   </div>
@@ -126,15 +126,15 @@ interface CouponResult {
 
               <!-- Bank Transfer Info -->
               @if (selectedMethod() === 'bank') {
-                <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm">
-                  <h4 class="font-bold text-yellow-800 mb-2">معلومات التحويل البنكي</h4>
-                  <div class="space-y-1 text-yellow-700">
-                    <p>البنك: البنك الوطني الفلاحي (BNA)</p>
+                <div class="mt-6 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 text-sm">
+                  <h4 class="font-bold text-yellow-800 dark:text-yellow-400 mb-2">{{ 'CHECKOUT.BANK_TRANSFER_INFO' | translate }}</h4>
+                  <div class="space-y-1 text-yellow-700 dark:text-yellow-400">
+                    <p>{{ 'CHECKOUT.BANK_NAME' | translate }}: البنك الوطني الفلاحي (BNA)</p>
                     <p>RIB: XX XXX XXXXX XXXXXXXX XX</p>
-                    <p>المستفيد: AFAQ SARL</p>
+                    <p>{{ 'CHECKOUT.BENEFICIARY' | translate }}: AFAQ SARL</p>
                   </div>
-                  <p class="mt-3 text-yellow-600 text-xs">
-                    يُرجى إرسال إيصال التحويل على البريد: payment&#64;afaq.tn
+                  <p class="mt-3 text-yellow-600 dark:text-yellow-500 text-xs">
+                    {{ 'CHECKOUT.BANK_RECEIPT_NOTE' | translate }}
                   </p>
                 </div>
               }
@@ -143,57 +143,57 @@ interface CouponResult {
 
           <!-- Order Summary Sidebar -->
           <div>
-            <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-4">
-              <h2 class="text-lg font-bold text-gray-900 mb-6">تفاصيل الدفع</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 p-6 sticky top-4">
+              <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-6">{{ 'CHECKOUT.PAYMENT_DETAILS' | translate }}</h2>
 
               <!-- Coupon -->
               <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-700 mb-2">رمز الخصم</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ 'CHECKOUT.DISCOUNT_CODE' | translate }}</label>
                 <div class="flex gap-2">
                   <input type="text" [(ngModel)]="couponCode"
-                         class="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500"
-                         placeholder="أدخل الرمز" dir="ltr">
+                         class="flex-1 px-4 py-2.5 border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                         [placeholder]="'CHECKOUT.ENTER_CODE' | translate" dir="ltr">
                   <button (click)="applyCoupon()"
                           [disabled]="!couponCode || applyingCoupon()"
-                          class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-700 text-sm font-medium rounded-xl transition-colors">
+                          class="px-4 py-2.5 bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 disabled:opacity-50 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-xl transition-colors">
                     @if (applyingCoupon()) {
                       ...
                     } @else {
-                      تطبيق
+                      {{ 'CHECKOUT.APPLY' | translate }}
                     }
                   </button>
                 </div>
                 @if (couponError()) {
-                  <p class="text-red-500 text-xs mt-1">{{ couponError() }}</p>
+                  <p class="text-red-500 dark:text-red-400 text-xs mt-1">{{ couponError() }}</p>
                 }
                 @if (appliedCoupon()) {
-                  <div class="flex items-center justify-between mt-2 bg-green-50 px-3 py-2 rounded-lg">
-                    <span class="text-green-700 text-sm font-medium">{{ appliedCoupon()!.code }}</span>
-                    <button (click)="removeCoupon()" class="text-red-500 text-xs hover:text-red-700">إزالة</button>
+                  <div class="flex items-center justify-between mt-2 bg-green-50 dark:bg-green-900/20 px-3 py-2 rounded-lg">
+                    <span class="text-green-700 dark:text-green-400 text-sm font-medium">{{ appliedCoupon()!.code }}</span>
+                    <button (click)="removeCoupon()" class="text-red-500 dark:text-red-400 text-xs hover:text-red-700 dark:hover:text-red-300">{{ 'CHECKOUT.REMOVE' | translate }}</button>
                   </div>
                 }
               </div>
 
               <!-- Price Breakdown -->
-              <div class="space-y-3 border-t border-gray-100 pt-4">
+              <div class="space-y-3 border-t border-gray-100 dark:border-slate-700 pt-4">
                 <div class="flex items-center justify-between text-sm">
-                  <span class="text-gray-500">المجموع الفرعي</span>
-                  <span class="text-gray-900">{{ subtotal() }} د.ت</span>
+                  <span class="text-gray-500 dark:text-gray-400">{{ 'CHECKOUT.SUBTOTAL' | translate }}</span>
+                  <span class="text-gray-900 dark:text-white">{{ subtotal() }} {{ 'COMMON.CURRENCY' | translate }}</span>
                 </div>
                 @if (discountAmount() > 0) {
                   <div class="flex items-center justify-between text-sm">
-                    <span class="text-green-600">الخصم</span>
-                    <span class="text-green-600">-{{ discountAmount() }} د.ت</span>
+                    <span class="text-green-600 dark:text-green-400">{{ 'CHECKOUT.DISCOUNT' | translate }}</span>
+                    <span class="text-green-600 dark:text-green-400">-{{ discountAmount() }} {{ 'COMMON.CURRENCY' | translate }}</span>
                   </div>
                 }
                 <div class="flex items-center justify-between text-sm">
-                  <span class="text-gray-500">الرسوم</span>
-                  <span class="text-gray-900">0 د.ت</span>
+                  <span class="text-gray-500 dark:text-gray-400">{{ 'CHECKOUT.FEES' | translate }}</span>
+                  <span class="text-gray-900 dark:text-white">0 {{ 'COMMON.CURRENCY' | translate }}</span>
                 </div>
-                <div class="border-t border-gray-100 pt-3">
+                <div class="border-t border-gray-100 dark:border-slate-700 pt-3">
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-gray-900 text-lg">الإجمالي</span>
-                    <span class="font-bold text-blue-800 text-xl">{{ total() }} د.ت</span>
+                    <span class="font-bold text-gray-900 dark:text-white text-lg">{{ 'CHECKOUT.TOTAL' | translate }}</span>
+                    <span class="font-bold text-blue-800 dark:text-blue-400 text-xl">{{ total() }} {{ 'COMMON.CURRENCY' | translate }}</span>
                   </div>
                 </div>
               </div>
@@ -201,24 +201,24 @@ interface CouponResult {
               <!-- Pay Button -->
               <button (click)="processPayment()"
                       [disabled]="processing() || !selectedMethod() || cartItems().length === 0"
-                      class="w-full mt-6 bg-blue-800 hover:bg-blue-900 disabled:bg-blue-400 text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                      class="w-full mt-6 bg-blue-800 hover:bg-blue-900 dark:bg-blue-700 dark:hover:bg-blue-600 disabled:bg-blue-400 dark:disabled:bg-blue-800 text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
                 @if (processing()) {
                   <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                   </svg>
-                  جاري المعالجة...
+                  {{ 'CHECKOUT.PROCESSING' | translate }}
                 } @else {
-                  ادفع {{ total() }} د.ت
+                  {{ 'CHECKOUT.PAY' | translate }} {{ total() }} {{ 'COMMON.CURRENCY' | translate }}
                 }
               </button>
 
               <!-- Security Note -->
-              <div class="flex items-center gap-2 mt-4 text-xs text-gray-500 justify-center">
+              <div class="flex items-center gap-2 mt-4 text-xs text-gray-500 dark:text-gray-400 justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
-                <span>الدفع مؤمّن بتشفير SSL 256-bit</span>
+                <span>{{ 'CHECKOUT.SECURE_NOTE' | translate }}</span>
               </div>
             </div>
           </div>
@@ -241,10 +241,10 @@ export class PaymentComponent implements OnInit {
   cardCvc = '';
 
   paymentMethods = [
-    { id: 'stripe', name: 'بطاقة بنكية', desc: 'Visa / Mastercard', icon: '💳', bgColor: 'bg-blue-100' },
-    { id: 'flouci', name: 'Flouci', desc: 'محفظة إلكترونية', icon: '📱', bgColor: 'bg-purple-100' },
-    { id: 'konnect', name: 'Konnect', desc: 'دفع إلكتروني', icon: '🔗', bgColor: 'bg-green-100' },
-    { id: 'bank', name: 'تحويل بنكي', desc: 'مباشر', icon: '🏦', bgColor: 'bg-yellow-100' },
+    { id: 'stripe', name: 'بطاقة بنكية', desc: 'Visa / Mastercard', icon: '💳', bgColor: 'bg-blue-100 dark:bg-blue-900/30' },
+    { id: 'flouci', name: 'Flouci', desc: 'محفظة إلكترونية', icon: '📱', bgColor: 'bg-purple-100 dark:bg-purple-900/30' },
+    { id: 'konnect', name: 'Konnect', desc: 'دفع إلكتروني', icon: '🔗', bgColor: 'bg-green-100 dark:bg-green-900/30' },
+    { id: 'bank', name: 'تحويل بنكي', desc: 'مباشر', icon: '🏦', bgColor: 'bg-yellow-100 dark:bg-yellow-900/30' },
   ];
 
   subtotal = computed(() => {

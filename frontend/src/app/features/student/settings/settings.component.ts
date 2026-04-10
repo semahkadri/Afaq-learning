@@ -1,97 +1,98 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '@core/services/api.service';
 import { AuthService } from '@core/auth/auth.service';
 
 @Component({
   selector: 'app-student-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   template: `
     <div class="container mx-auto max-w-3xl px-4 py-8" dir="rtl">
-      <h1 class="text-2xl font-bold text-gray-900 mb-8">الإعدادات</h1>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">{{ 'SETTINGS.TITLE' | translate }}</h1>
 
       <!-- Profile Section -->
-      <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-5">الملف الشخصي</h2>
+      <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-700 p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-5">{{ 'SETTINGS.PROFILE' | translate }}</h2>
         <div class="space-y-4">
           <div class="flex items-center gap-4 mb-4">
             <img [src]="profile().avatar || 'assets/default-avatar.png'" alt="الصورة الشخصية"
-              class="w-16 h-16 rounded-full object-cover bg-gray-200" />
+              class="w-16 h-16 rounded-full object-cover bg-gray-200 dark:bg-slate-700" />
             <div>
-              <label class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium cursor-pointer hover:bg-blue-100 transition">
-                تغيير الصورة
+              <label class="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg text-sm font-medium cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                {{ 'SETTINGS.CHANGE_PHOTO' | translate }}
                 <input type="file" accept="image/*" class="hidden" (change)="uploadAvatar($event)" />
               </label>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">الاسم الأول</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.FIRST_NAME' | translate }}</label>
               <input type="text" [(ngModel)]="profile().first_name"
-                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+                class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">اسم العائلة</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.LAST_NAME' | translate }}</label>
               <input type="text" [(ngModel)]="profile().last_name"
-                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+                class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">رقم الهاتف</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.PHONE' | translate }}</label>
             <input type="tel" [(ngModel)]="profile().phone" placeholder="+216"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+              class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">نبذة عنّي</label>
-            <textarea [(ngModel)]="profile().bio" rows="3" placeholder="اكتب نبذة قصيرة عنك..."
-              class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"></textarea>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.BIO' | translate }}</label>
+            <textarea [(ngModel)]="profile().bio" rows="3" [placeholder]="'SETTINGS.BIO_PLACEHOLDER' | translate"
+              class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"></textarea>
           </div>
           <button (click)="saveProfile()"
             class="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
-            {{ saving() ? 'جاري الحفظ...' : 'حفظ التغييرات' }}
+            {{ saving() ? ('SETTINGS.SAVING' | translate) : ('SETTINGS.SAVE_CHANGES' | translate) }}
           </button>
         </div>
       </section>
 
       <!-- Password Section -->
-      <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-5">تغيير كلمة المرور</h2>
+      <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-700 p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-5">{{ 'SETTINGS.CHANGE_PASSWORD' | translate }}</h2>
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور الحالية</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.CURRENT_PASSWORD' | translate }}</label>
             <input type="password" [(ngModel)]="passwords.current"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+              class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور الجديدة</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.NEW_PASSWORD' | translate }}</label>
             <input type="password" [(ngModel)]="passwords.new_password"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+              class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">تأكيد كلمة المرور</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'SETTINGS.CONFIRM_PASSWORD' | translate }}</label>
             <input type="password" [(ngModel)]="passwords.confirm"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+              class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
           </div>
           @if (passwordError()) {
-            <p class="text-red-600 text-sm">{{ passwordError() }}</p>
+            <p class="text-red-600 dark:text-red-400 text-sm">{{ passwordError() }}</p>
           }
           <button (click)="changePassword()"
-            class="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">تحديث كلمة المرور</button>
+            class="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">{{ 'SETTINGS.UPDATE_PASSWORD' | translate }}</button>
         </div>
       </section>
 
       <!-- Notification Preferences -->
-      <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-5">إعدادات الإشعارات</h2>
+      <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-700 p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-5">{{ 'SETTINGS.NOTIFICATIONS' | translate }}</h2>
         <div class="space-y-4">
           @for (pref of notificationPrefs; track pref.key) {
             <div class="flex items-center justify-between">
-              <span class="text-sm text-gray-700">{{ pref.label }}</span>
+              <span class="text-sm text-gray-700 dark:text-gray-300">{{ pref.label }}</span>
               <button (click)="toggleNotif(pref)" role="switch" [attr.aria-checked]="pref.enabled"
                 class="relative w-11 h-6 rounded-full transition-colors"
-                [ngClass]="pref.enabled ? 'bg-blue-600' : 'bg-gray-300'">
+                [ngClass]="pref.enabled ? 'bg-blue-600' : 'bg-gray-300 dark:bg-slate-600'">
                 <span class="absolute top-0.5 rounded-full w-5 h-5 bg-white shadow transition-all"
                   [ngClass]="pref.enabled ? 'left-0.5' : 'left-[22px]'"></span>
               </button>
@@ -101,10 +102,10 @@ import { AuthService } from '@core/auth/auth.service';
       </section>
 
       <!-- Language -->
-      <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-5">اللغة</h2>
+      <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-700 p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-5">{{ 'SETTINGS.LANGUAGE' | translate }}</h2>
         <select [(ngModel)]="selectedLang" (ngModelChange)="saveLang()"
-          class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+          class="rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
           <option value="ar">العربية</option>
           <option value="fr">Français</option>
           <option value="en">English</option>
@@ -112,11 +113,11 @@ import { AuthService } from '@core/auth/auth.service';
       </section>
 
       <!-- Danger Zone -->
-      <section class="bg-white rounded-xl shadow-sm border border-red-200 p-6">
-        <h2 class="text-lg font-semibold text-red-600 mb-3">منطقة الخطر</h2>
-        <p class="text-sm text-gray-600 mb-4">حذف الحساب نهائي ولا يمكن التراجع عنه. ستفقد جميع بياناتك ودوراتك.</p>
+      <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-red-200 dark:border-red-800 p-6">
+        <h2 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-3">{{ 'SETTINGS.DANGER_ZONE' | translate }}</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">{{ 'SETTINGS.DANGER_DESCRIPTION' | translate }}</p>
         <button (click)="deleteAccount()"
-          class="px-6 py-2.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">حذف الحساب</button>
+          class="px-6 py-2.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">{{ 'SETTINGS.DELETE_ACCOUNT' | translate }}</button>
       </section>
     </div>
   `,

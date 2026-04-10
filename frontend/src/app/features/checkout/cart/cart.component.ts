@@ -2,44 +2,45 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, TranslateModule],
   template: `
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8" dir="rtl">
-      <h1 class="text-3xl font-bold text-gray-900 mb-8">سلة المشتريات</h1>
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-8">{{ 'CART.TITLE' | translate }}</h1>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Cart Items -->
         <div class="lg:col-span-2">
           @if (items().length === 0) {
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 border border-gray-100 dark:border-slate-700 p-12 text-center">
               <div class="text-6xl mb-4">🛒</div>
-              <h2 class="text-xl font-semibold text-gray-900 mb-2">سلتك فارغة</h2>
-              <p class="text-gray-500 mb-6">تصفح الدورات واختر ما يناسبك</p>
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">{{ 'CART.EMPTY_TITLE' | translate }}</h2>
+              <p class="text-gray-500 dark:text-gray-400 mb-6">{{ 'CART.EMPTY_SUBTITLE' | translate }}</p>
               <a routerLink="/courses" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors inline-block">
-                تصفح الدورات
+                {{ 'CART.BROWSE_COURSES' | translate }}
               </a>
             </div>
           } @else {
             <div class="space-y-4">
               @for (item of items(); track item.id) {
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex gap-4">
-                  <div class="w-32 h-20 bg-gray-200 rounded-xl flex-shrink-0 overflow-hidden">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 border border-gray-100 dark:border-slate-700 p-4 flex gap-4">
+                  <div class="w-32 h-20 bg-gray-200 dark:bg-slate-700 rounded-xl flex-shrink-0 overflow-hidden">
                     @if (item.thumbnail) {
                       <img [src]="item.thumbnail" [alt]="item.title" class="w-full h-full object-cover" />
                     }
                   </div>
                   <div class="flex-1">
-                    <h3 class="font-semibold text-gray-900">{{ item.title }}</h3>
-                    <p class="text-sm text-gray-500">{{ item.instructor }}</p>
+                    <h3 class="font-semibold text-gray-900 dark:text-white">{{ item.title }}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ item.instructor }}</p>
                   </div>
                   <div class="text-left flex flex-col items-end justify-between">
-                    <span class="text-lg font-bold text-blue-600">{{ item.price }} د.ت</span>
-                    <button (click)="removeItem(item.id)" class="text-red-500 hover:text-red-700 text-sm transition-colors">
-                      حذف
+                    <span class="text-lg font-bold text-blue-600 dark:text-blue-400">{{ item.price }} {{ 'CART.CURRENCY' | translate }}</span>
+                    <button (click)="removeItem(item.id)" class="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 text-sm transition-colors">
+                      {{ 'CART.REMOVE' | translate }}
                     </button>
                   </div>
                 </div>
@@ -51,39 +52,39 @@ import { FormsModule } from '@angular/forms';
         <!-- Order Summary -->
         @if (items().length > 0) {
           <div class="lg:col-span-1">
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
-              <h2 class="text-lg font-semibold text-gray-900 mb-4">ملخص الطلب</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm dark:shadow-slate-900/30 border border-gray-100 dark:border-slate-700 p-6 sticky top-24">
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ 'CART.ORDER_SUMMARY' | translate }}</h2>
 
               <!-- Coupon -->
               <div class="flex gap-2 mb-4">
-                <input type="text" [(ngModel)]="couponCode" placeholder="كود الخصم"
-                       class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
-                <button (click)="applyCoupon()" class="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-900 transition-colors">
-                  تطبيق
+                <input type="text" [(ngModel)]="couponCode" [placeholder]="'CART.COUPON_PLACEHOLDER' | translate"
+                       class="flex-1 px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white dark:bg-slate-700 text-gray-900 dark:text-white" />
+                <button (click)="applyCoupon()" class="bg-gray-800 dark:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-900 dark:hover:bg-slate-500 transition-colors">
+                  {{ 'CART.APPLY' | translate }}
                 </button>
               </div>
 
-              <div class="space-y-3 py-4 border-t border-gray-100">
+              <div class="space-y-3 py-4 border-t border-gray-100 dark:border-slate-700">
                 <div class="flex justify-between text-sm">
-                  <span class="text-gray-500">المجموع الفرعي</span>
-                  <span class="text-gray-900">{{ subtotal() }} د.ت</span>
+                  <span class="text-gray-500 dark:text-gray-400">{{ 'CART.SUBTOTAL' | translate }}</span>
+                  <span class="text-gray-900 dark:text-white">{{ subtotal() }} {{ 'CART.CURRENCY' | translate }}</span>
                 </div>
                 @if (discount() > 0) {
                   <div class="flex justify-between text-sm">
-                    <span class="text-green-600">الخصم</span>
-                    <span class="text-green-600">-{{ discount() }} د.ت</span>
+                    <span class="text-green-600 dark:text-green-400">{{ 'CART.DISCOUNT' | translate }}</span>
+                    <span class="text-green-600 dark:text-green-400">-{{ discount() }} {{ 'CART.CURRENCY' | translate }}</span>
                   </div>
                 }
               </div>
 
-              <div class="flex justify-between items-center py-4 border-t border-gray-200">
-                <span class="text-lg font-bold text-gray-900">الإجمالي</span>
-                <span class="text-2xl font-bold text-blue-600">{{ total() }} د.ت</span>
+              <div class="flex justify-between items-center py-4 border-t border-gray-200 dark:border-slate-600">
+                <span class="text-lg font-bold text-gray-900 dark:text-white">{{ 'CART.TOTAL' | translate }}</span>
+                <span class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ total() }} {{ 'CART.CURRENCY' | translate }}</span>
               </div>
 
               <a routerLink="/checkout/payment"
                  class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-colors mt-4">
-                إتمام الشراء
+                {{ 'CART.CHECKOUT' | translate }}
               </a>
             </div>
           </div>

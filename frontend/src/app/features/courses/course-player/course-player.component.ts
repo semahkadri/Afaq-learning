@@ -68,14 +68,14 @@ interface QAItem {
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
-            <span class="text-sm hidden sm:inline">العودة للدورة</span>
+            <span class="text-sm hidden sm:inline">{{ 'COURSES.RETURN_TO_COURSE' | translate }}</span>
           </a>
           <div class="h-6 w-px bg-gray-600 hidden sm:block"></div>
           <h1 class="text-sm font-medium truncate max-w-md">{{ courseData()?.title }}</h1>
         </div>
         <div class="flex items-center gap-4">
           <span class="text-sm text-gray-400">
-            {{ courseData()?.completed_lessons || 0 }}/{{ courseData()?.total_lessons || 0 }} مكتمل
+            {{ courseData()?.completed_lessons || 0 }}/{{ courseData()?.total_lessons || 0 }} {{ 'COURSES.COMPLETED_OF_TOTAL' | translate }}
           </span>
           <div class="w-32 bg-gray-700 rounded-full h-2 hidden sm:block">
             <div class="bg-green-500 rounded-full h-2 transition-all"
@@ -91,7 +91,7 @@ interface QAItem {
                [class.hidden]="!showSidebar()"
                [class.lg:block]="showSidebar()">
           <div class="p-4">
-            <h2 class="font-bold text-lg mb-4">محتوى الدورة</h2>
+            <h2 class="font-bold text-lg mb-4">{{ 'COURSES.COURSE_CURRICULUM' | translate }}</h2>
             @for (chapter of courseData()?.chapters || []; track chapter.id; let ci = $index) {
               <div class="mb-2">
                 <button (click)="toggleSidebarChapter(ci)"
@@ -125,7 +125,7 @@ interface QAItem {
                                 [class.border-blue-400]="currentLesson()?.id === lesson.id"></span>
                         }
                         <span class="flex-1 truncate">{{ lesson.title }}</span>
-                        <span class="text-xs text-gray-500">{{ lesson.duration_minutes }}د</span>
+                        <span class="text-xs text-gray-500">{{ lesson.duration_minutes }}{{ 'COURSES.MINUTES_SUFFIX' | translate }}</span>
                       </button>
                     }
                   </div>
@@ -148,24 +148,24 @@ interface QAItem {
                      (timeupdate)="onTimeUpdate($event)">
               </video>
             } @else if (currentLesson()?.type === 'document' || currentLesson()?.type === 'exercise') {
-              <div class="w-full h-full overflow-y-auto p-8 bg-white text-gray-900">
-                <div class="max-w-3xl mx-auto prose prose-lg" [innerHTML]="currentLesson()?.content_html || ''"></div>
+              <div class="w-full h-full overflow-y-auto p-8 bg-white dark:bg-slate-800 text-gray-900 dark:text-white">
+                <div class="max-w-3xl mx-auto prose prose-lg dark:prose-invert" [innerHTML]="currentLesson()?.content_html || ''"></div>
               </div>
             } @else if (currentLesson()?.type === 'quiz') {
               <div class="w-full h-full flex items-center justify-center">
                 <div class="text-center">
                   <div class="text-6xl mb-4">📋</div>
                   <h2 class="text-2xl font-bold mb-2">{{ currentLesson()?.title }}</h2>
-                  <p class="text-gray-400 mb-6">اختبر معرفتك في هذا الدرس</p>
+                  <p class="text-gray-400 mb-6">{{ 'COURSES.TEST_KNOWLEDGE' | translate }}</p>
                   <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition-colors">
-                    ابدأ الاختبار
+                    {{ 'COURSES.START_QUIZ' | translate }}
                   </button>
                 </div>
               </div>
             } @else {
               <div class="text-center text-gray-400">
                 <div class="text-6xl mb-4">📖</div>
-                <p>اختر درساً من القائمة للبدء</p>
+                <p>{{ 'COURSES.SELECT_LESSON' | translate }}</p>
               </div>
             }
           </div>
@@ -180,7 +180,7 @@ interface QAItem {
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
-                الدرس السابق
+                {{ 'COURSES.PREVIOUS_LESSON' | translate }}
               </button>
 
               <div class="flex items-center gap-3">
@@ -196,7 +196,7 @@ interface QAItem {
               <button (click)="nextLesson()"
                       [disabled]="!hasNext()"
                       class="flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-                الدرس التالي
+                {{ 'COURSES.NEXT_LESSON' | translate }}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
@@ -208,12 +208,12 @@ interface QAItem {
               <button (click)="activeTab.set('notes')"
                       class="px-6 py-3 text-sm font-medium transition-colors"
                       [class]="activeTab() === 'notes' ? 'text-blue-400 border-b-2 border-blue-400' : 'text-gray-400 hover:text-white'">
-                ملاحظاتي
+                {{ 'COURSES.MY_NOTES' | translate }}
               </button>
               <button (click)="activeTab.set('qa')"
                       class="px-6 py-3 text-sm font-medium transition-colors"
                       [class]="activeTab() === 'qa' ? 'text-blue-400 border-b-2 border-blue-400' : 'text-gray-400 hover:text-white'">
-                أسئلة وأجوبة
+                {{ 'COURSES.QA' | translate }}
               </button>
             </div>
 
@@ -226,10 +226,10 @@ interface QAItem {
                            [(ngModel)]="newNote"
                            (keyup.enter)="addNote()"
                            class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500"
-                           placeholder="أضف ملاحظة...">
+                           [placeholder]="'COURSES.ADD_NOTE_PLACEHOLDER' | translate">
                     <button (click)="addNote()"
                             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors">
-                      إضافة
+                      {{ 'COURSES.ADD_BTN' | translate }}
                     </button>
                   </div>
                   @for (note of notes(); track note.id) {
@@ -246,7 +246,7 @@ interface QAItem {
                     </div>
                   }
                   @if (notes().length === 0) {
-                    <p class="text-center text-gray-500 text-sm py-4">لا توجد ملاحظات بعد</p>
+                    <p class="text-center text-gray-500 text-sm py-4">{{ 'COURSES.NO_NOTES' | translate }}</p>
                   }
                 </div>
               } @else {
@@ -256,10 +256,10 @@ interface QAItem {
                            [(ngModel)]="newQuestion"
                            (keyup.enter)="askQuestion()"
                            class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500"
-                           placeholder="اطرح سؤالك...">
+                           [placeholder]="'COURSES.ASK_PLACEHOLDER' | translate">
                     <button (click)="askQuestion()"
                             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors">
-                      إرسال
+                      {{ 'COURSES.SEND_BTN' | translate }}
                     </button>
                   </div>
                   @for (qa of qaItems(); track qa.id) {
@@ -271,11 +271,11 @@ interface QAItem {
                         <span class="text-xs text-gray-500">{{ qa.created_at | date:'short' }}</span>
                       </div>
                       <p class="text-sm text-gray-300">{{ qa.question }}</p>
-                      <span class="text-xs text-blue-400 mt-1 inline-block">{{ qa.answers_count }} إجابة</span>
+                      <span class="text-xs text-blue-400 mt-1 inline-block">{{ qa.answers_count }} {{ 'COURSES.ANSWERS_COUNT' | translate }}</span>
                     </div>
                   }
                   @if (qaItems().length === 0) {
-                    <p class="text-center text-gray-500 text-sm py-4">لا توجد أسئلة بعد. كن أول من يسأل!</p>
+                    <p class="text-center text-gray-500 text-sm py-4">{{ 'COURSES.NO_QUESTIONS' | translate }}</p>
                   }
                 </div>
               }

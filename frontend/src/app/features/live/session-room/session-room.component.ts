@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, signal, ViewChild, ElementRef } from '@an
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '@core/services/api.service';
 import { AuthService } from '@core/auth/auth.service';
 import { environment } from '@env/environment';
@@ -32,26 +33,26 @@ interface SessionInfo {
 @Component({
   selector: 'app-session-room',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   template: `
-    <div class="h-screen flex flex-col bg-gray-100" dir="rtl">
+    <div class="h-screen flex flex-col bg-gray-100 dark:bg-slate-900" dir="rtl">
       <!-- Header -->
-      <header class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <header class="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between shrink-0">
         <div>
-          <h1 class="text-lg font-bold text-gray-900">{{ sessionInfo()?.title }}</h1>
-          <p class="text-sm text-gray-500">{{ sessionInfo()?.course_title }} - {{ sessionInfo()?.instructor_name }}</p>
+          <h1 class="text-lg font-bold text-gray-900 dark:text-white">{{ sessionInfo()?.title }}</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{{ sessionInfo()?.course_title }} - {{ sessionInfo()?.instructor_name }}</p>
         </div>
         <div class="flex items-center gap-3">
-          <span class="flex items-center gap-1.5 px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-semibold">
+          <span class="flex items-center gap-1.5 px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full text-xs font-semibold">
             <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
-            مباشر
+            {{ 'SESSION_ROOM.LIVE' | translate }}
           </span>
           <button (click)="showParticipants.set(!showParticipants())"
-            class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition">
-            المشاركون ({{ participants().length }})
+            class="px-3 py-1.5 text-sm border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-300 transition">
+            {{ 'SESSION_ROOM.PARTICIPANTS' | translate }} ({{ participants().length }})
           </button>
           <button (click)="leaveSession()"
-            class="px-4 py-1.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">مغادرة</button>
+            class="px-4 py-1.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">{{ 'SESSION_ROOM.LEAVE' | translate }}</button>
         </div>
       </header>
 
@@ -64,43 +65,43 @@ interface SessionInfo {
             @for (msg of messages(); track msg.id) {
               <div class="flex items-start gap-3">
                 <img [src]="msg.avatar || 'assets/default-avatar.png'" [alt]="msg.user_name"
-                  class="w-8 h-8 rounded-full object-cover bg-gray-200 shrink-0" />
+                  class="w-8 h-8 rounded-full object-cover bg-gray-200 dark:bg-slate-600 shrink-0" />
                 <div>
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span class="text-sm font-semibold text-gray-900">{{ msg.user_name }}</span>
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ msg.user_name }}</span>
                     <span class="text-xs text-gray-400">{{ msg.sent_at | date:'HH:mm' }}</span>
                   </div>
-                  <p class="text-sm text-gray-700 bg-white rounded-lg px-3 py-2 shadow-sm border border-gray-100 max-w-md">{{ msg.content }}</p>
+                  <p class="text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 rounded-lg px-3 py-2 shadow-sm dark:shadow-slate-900/30 border border-gray-100 dark:border-slate-700 max-w-md">{{ msg.content }}</p>
                 </div>
               </div>
             }
           </div>
 
           <!-- Input -->
-          <div class="border-t border-gray-200 bg-white p-3">
+          <div class="border-t border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3">
             <div class="flex gap-2">
               <input type="text" [(ngModel)]="newMessage" (keydown.enter)="sendMessage()"
-                placeholder="اكتب رسالتك..."
-                class="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+                [placeholder]="'SESSION_ROOM.TYPE_MESSAGE' | translate"
+                class="flex-1 rounded-lg border border-gray-300 dark:border-slate-600 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white dark:bg-slate-700 text-gray-900 dark:text-white" />
               <button (click)="sendMessage()" [disabled]="!newMessage.trim()"
-                class="px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition">إرسال</button>
+                class="px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition">{{ 'SESSION_ROOM.SEND' | translate }}</button>
             </div>
           </div>
         </div>
 
         <!-- Participants sidebar -->
         @if (showParticipants()) {
-          <aside class="w-64 bg-white border-r border-gray-200 overflow-y-auto shrink-0">
+          <aside class="w-64 bg-white dark:bg-slate-800 border-r border-gray-200 dark:border-slate-700 overflow-y-auto shrink-0">
             <div class="p-4">
-              <h3 class="font-semibold text-gray-900 mb-3">المشاركون</h3>
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-3">{{ 'SESSION_ROOM.PARTICIPANTS' | translate }}</h3>
               <div class="space-y-2">
                 @for (p of participants(); track p.id) {
-                  <div class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-50">
+                  <div class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700">
                     <img [src]="p.avatar || 'assets/default-avatar.png'" [alt]="p.name"
-                      class="w-8 h-8 rounded-full object-cover bg-gray-200" />
+                      class="w-8 h-8 rounded-full object-cover bg-gray-200 dark:bg-slate-600" />
                     <div>
-                      <p class="text-sm font-medium text-gray-900">{{ p.name }}</p>
-                      <p class="text-xs text-gray-500">{{ p.role === 'instructor' ? 'أستاذ' : 'طالب' }}</p>
+                      <p class="text-sm font-medium text-gray-900 dark:text-white">{{ p.name }}</p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">{{ p.role === 'instructor' ? ('SESSION_ROOM.INSTRUCTOR' | translate) : ('SESSION_ROOM.STUDENT' | translate) }}</p>
                     </div>
                   </div>
                 }

@@ -42,23 +42,22 @@ interface Testimonial {
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="text-center lg:text-right">
             <span class="inline-block bg-amber-400/20 text-amber-300 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              وسّع آفاقك
+              {{ 'HOME.HERO_BADGE' | translate }}
             </span>
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-              آفاق - وسّع آفاقك مع منصة التعلم الأولى في تونس
+              {{ 'HOME.HERO_TITLE' | translate }}
             </h1>
             <p class="text-xl text-teal-100 mb-8 leading-relaxed">
-              اكتشف آلاف الدروس والدورات التعليمية من أفضل الأساتذة في تونس.
-              تعلّم بالفيديو، تمارين تفاعلية، وجلسات مباشرة.
+              {{ 'HOME.HERO_SUBTITLE' | translate }}
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a routerLink="/courses"
-                class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
-                تصفح الدورات
+                class="bg-amber-400 hover:bg-amber-500 text-gray-900 dark:text-gray-900 font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 shadow-lg dark:shadow-slate-900/30">
+                {{ 'HOME.HERO_CTA' | translate }}
               </a>
               <a routerLink="/auth/register"
                 class="bg-white/10 hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 border border-white/30">
-                سجّل مجاناً
+                {{ 'HOME.HERO_REGISTER' | translate }}
               </a>
             </div>
           </div>
@@ -69,22 +68,22 @@ interface Testimonial {
                   <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
                     <div class="w-12 h-12 bg-amber-400 rounded-lg flex items-center justify-center text-2xl">📹</div>
                     <div>
-                      <div class="text-white font-semibold">دروس فيديو</div>
-                      <div class="text-teal-200 text-sm">+5000 فيديو تعليمي</div>
+                      <div class="text-white font-semibold">{{ 'HOME.VIDEO_LESSONS' | translate }}</div>
+                      <div class="text-teal-200 text-sm">{{ 'HOME.VIDEO_COUNT' | translate }}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
                     <div class="w-12 h-12 bg-green-400 rounded-lg flex items-center justify-center text-2xl">📝</div>
                     <div>
-                      <div class="text-white font-semibold">تمارين تفاعلية</div>
-                      <div class="text-teal-200 text-sm">اختبر معرفتك فوراً</div>
+                      <div class="text-white font-semibold">{{ 'HOME.INTERACTIVE_EXERCISES' | translate }}</div>
+                      <div class="text-teal-200 text-sm">{{ 'HOME.TEST_KNOWLEDGE' | translate }}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
                     <div class="w-12 h-12 bg-purple-400 rounded-lg flex items-center justify-center text-2xl">🎓</div>
                     <div>
-                      <div class="text-white font-semibold">شهادات معتمدة</div>
-                      <div class="text-teal-200 text-sm">احصل على شهادتك</div>
+                      <div class="text-white font-semibold">{{ 'HOME.CERTIFIED' | translate }}</div>
+                      <div class="text-teal-200 text-sm">{{ 'HOME.GET_CERTIFICATE' | translate }}</div>
                     </div>
                   </div>
                 </div>
@@ -96,13 +95,13 @@ interface Testimonial {
     </section>
 
     <!-- Stats Section -->
-    <section class="bg-white py-16 -mt-8 relative z-20">
+    <section class="bg-white dark:bg-slate-800 py-16 -mt-8 relative z-20">
       <div class="container mx-auto px-4">
-        <div class="bg-white rounded-2xl shadow-xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl dark:shadow-slate-900/30 p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
           @for (stat of stats; track stat.label) {
             <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-teal-800 mb-2">{{ stat.value }}</div>
-              <div class="text-gray-500 font-medium">{{ stat.label }}</div>
+              <div class="text-3xl md:text-4xl font-bold text-teal-800 dark:text-teal-400 mb-2">{{ stat.value }}</div>
+              <div class="text-gray-500 dark:text-gray-400 font-medium">{{ stat.label | translate }}</div>
             </div>
           }
         </div>
@@ -110,23 +109,23 @@ interface Testimonial {
     </section>
 
     <!-- Featured Courses -->
-    <section class="bg-gray-50 py-20">
+    <section class="bg-gray-50 dark:bg-slate-900 py-20">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">الدورات المميزة</h2>
-          <p class="text-gray-600 text-lg">اختر من بين أفضل الدورات التعليمية</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{{ 'HOME.FEATURED_COURSES' | translate }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">{{ 'HOME.FEATURED_COURSES_DESC' | translate }}</p>
         </div>
 
         @if (loadingCourses()) {
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @for (i of [1,2,3,4]; track i) {
-              <div class="bg-white rounded-2xl overflow-hidden shadow-md animate-pulse">
-                <div class="h-48 bg-gray-200"></div>
+              <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-md dark:shadow-slate-900/30 animate-pulse">
+                <div class="h-48 bg-gray-200 dark:bg-slate-700"></div>
                 <div class="p-5 space-y-3">
-                  <div class="h-4 bg-gray-200 rounded w-1/3"></div>
-                  <div class="h-5 bg-gray-200 rounded w-3/4"></div>
-                  <div class="h-4 bg-gray-200 rounded w-1/2"></div>
-                  <div class="h-4 bg-gray-200 rounded w-1/4"></div>
+                  <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/3"></div>
+                  <div class="h-5 bg-gray-200 dark:bg-slate-700 rounded w-3/4"></div>
+                  <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/2"></div>
+                  <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/4"></div>
                 </div>
               </div>
             }
@@ -136,13 +135,13 @@ interface Testimonial {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               @for (course of visibleCourses(); track course.id) {
                 <a [routerLink]="['/courses', course.slug]"
-                   class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
+                   class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-md dark:shadow-slate-900/30 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                   <div class="relative h-48 overflow-hidden">
                     <img [src]="course.thumbnail" [alt]="course.title"
                          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                     @if (course.original_price && course.original_price > course.price) {
                       <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                        خصم {{ getDiscount(course) }}%
+                        {{ 'HOME.DISCOUNT' | translate }} {{ getDiscount(course) }}%
                       </span>
                     }
                     <span class="absolute top-3 right-3 bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -150,36 +149,36 @@ interface Testimonial {
                     </span>
                   </div>
                   <div class="p-5">
-                    <h3 class="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">
+                    <h3 class="font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                       {{ course.title }}
                     </h3>
                     <div class="flex items-center gap-2 mb-3">
                       <img [src]="course.instructor.avatar || 'assets/images/default-avatar.png'"
                            class="w-6 h-6 rounded-full object-cover"
                            [alt]="course.instructor.first_name">
-                      <span class="text-sm text-gray-500">
+                      <span class="text-sm text-gray-500 dark:text-gray-400">
                         {{ course.instructor.first_name }} {{ course.instructor.last_name }}
                       </span>
                     </div>
                     <div class="flex items-center gap-1 mb-3">
                       <div class="flex">
                         @for (star of [1,2,3,4,5]; track star) {
-                          <svg class="w-4 h-4" [class]="star <= course.rating ? 'text-amber-400' : 'text-gray-300'" fill="currentColor" viewBox="0 0 20 20">
+                          <svg class="w-4 h-4" [class]="star <= course.rating ? 'text-amber-400' : 'text-gray-300 dark:text-gray-600'" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                           </svg>
                         }
                       </div>
-                      <span class="text-sm text-gray-500">({{ course.enrollment_count }})</span>
+                      <span class="text-sm text-gray-500 dark:text-gray-400">({{ course.enrollment_count }})</span>
                     </div>
                     <div class="flex items-center justify-between">
                       <div class="flex items-center gap-2">
-                        <span class="text-xl font-bold text-teal-800">{{ course.price }} د.ت</span>
+                        <span class="text-xl font-bold text-teal-800 dark:text-teal-400">{{ course.price }} {{ 'COURSES.CURRENCY_TND' | translate }}</span>
                         @if (course.original_price && course.original_price > course.price) {
-                          <span class="text-sm text-gray-400 line-through">{{ course.original_price }} د.ت</span>
+                          <span class="text-sm text-gray-400 dark:text-gray-500 line-through">{{ course.original_price }} {{ 'COURSES.CURRENCY_TND' | translate }}</span>
                         }
                       </div>
                       @if (course.price === 0) {
-                        <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">مجاني</span>
+                        <span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-3 py-1 rounded-full">{{ 'HOME.FREE_BADGE' | translate }}</span>
                       }
                     </div>
                   </div>
@@ -189,14 +188,14 @@ interface Testimonial {
             @if (featuredCourses().length > 4) {
               <div class="flex justify-center mt-8 gap-3">
                 <button (click)="prevCourses()"
-                        class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-teal-50 transition-colors">
-                  <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-md dark:shadow-slate-900/30 flex items-center justify-center hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors">
+                  <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                   </svg>
                 </button>
                 <button (click)="nextCourses()"
-                        class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-teal-50 transition-colors">
-                  <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-md dark:shadow-slate-900/30 flex items-center justify-center hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors">
+                  <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                   </svg>
                 </button>
@@ -207,29 +206,29 @@ interface Testimonial {
 
         <div class="text-center mt-10">
           <a routerLink="/courses"
-             class="inline-block bg-teal-800 hover:bg-teal-900 text-white font-bold py-3 px-8 rounded-xl transition-all duration-300">
-            عرض جميع الدورات
+             class="inline-block bg-teal-800 hover:bg-teal-900 dark:bg-teal-700 dark:hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-xl transition-all duration-300">
+            {{ 'HOME.VIEW_ALL_COURSES' | translate }}
           </a>
         </div>
       </div>
     </section>
 
     <!-- Content Types -->
-    <section class="bg-white py-20">
+    <section class="bg-white dark:bg-slate-800 py-20">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">أنواع المحتوى</h2>
-          <p class="text-gray-600 text-lg">تعلّم بالطريقة التي تناسبك</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{{ 'HOME.CONTENT_TYPES' | translate }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">{{ 'HOME.CONTENT_TYPES_DESC' | translate }}</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           @for (type of contentTypes; track type.title) {
-            <div class="text-center p-6 rounded-2xl hover:bg-teal-50 transition-colors group cursor-pointer border border-gray-100 hover:border-teal-200">
+            <div class="text-center p-6 rounded-2xl hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors group cursor-pointer border border-gray-100 dark:border-slate-700 hover:border-teal-200 dark:hover:border-teal-600">
               <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl transition-transform group-hover:scale-110"
                    [class]="type.bgColor">
                 {{ type.icon }}
               </div>
-              <h3 class="font-bold text-gray-900 mb-1">{{ type.title }}</h3>
-              <p class="text-sm text-gray-500">{{ type.desc }}</p>
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">{{ type.title }}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{{ type.desc }}</p>
             </div>
           }
         </div>
@@ -237,26 +236,26 @@ interface Testimonial {
     </section>
 
     <!-- Subscription Plans -->
-    <section class="bg-gradient-to-b from-gray-50 to-white py-20">
+    <section class="bg-gradient-to-b from-gray-50 to-white dark:from-slate-900 dark:to-slate-800 py-20">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">خطط الاشتراك</h2>
-          <p class="text-gray-600 text-lg">اختر الخطة المناسبة لك</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{{ 'HOME.SUBSCRIPTION_PLANS' | translate }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">{{ 'HOME.SUBSCRIPTION_PLANS_DESC' | translate }}</p>
         </div>
         <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           @for (plan of plans; track plan.name) {
             <div class="relative rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2"
-                 [class]="plan.featured ? 'bg-teal-800 text-white shadow-2xl scale-105' : 'bg-white text-gray-900 shadow-lg border border-gray-100'">
+                 [class]="plan.featured ? 'bg-teal-800 text-white shadow-2xl scale-105' : 'bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-lg dark:shadow-slate-900/30 border border-gray-100 dark:border-slate-700'">
               @if (plan.featured) {
                 <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-400 text-gray-900 text-sm font-bold px-6 py-1.5 rounded-full">
-                  الأكثر شعبية
+                  {{ 'HOME.MOST_POPULAR' | translate }}
                 </span>
               }
               <div class="text-center mb-8">
                 <h3 class="text-xl font-bold mb-2">{{ plan.name }}</h3>
                 <div class="flex items-baseline justify-center gap-1">
                   <span class="text-4xl font-bold">{{ plan.price }}</span>
-                  <span class="text-lg" [class]="plan.featured ? 'text-teal-200' : 'text-gray-500'">د.ت/شهر</span>
+                  <span class="text-lg" [class]="plan.featured ? 'text-teal-200' : 'text-gray-500 dark:text-gray-400'">{{ 'HOME.CURRENCY_MONTH' | translate }}</span>
                 </div>
               </div>
               <ul class="space-y-4 mb-8">
@@ -272,8 +271,8 @@ interface Testimonial {
               <button class="w-full py-3 px-6 rounded-xl font-bold transition-all duration-300"
                       [class]="plan.featured
                         ? 'bg-amber-400 hover:bg-amber-500 text-gray-900'
-                        : 'bg-teal-800 hover:bg-teal-900 text-white'">
-                ابدأ الآن
+                        : 'bg-teal-800 hover:bg-teal-900 dark:bg-teal-700 dark:hover:bg-teal-600 text-white'">
+                {{ 'HOME.START_NOW' | translate }}
               </button>
             </div>
           }
@@ -282,28 +281,28 @@ interface Testimonial {
     </section>
 
     <!-- Testimonials -->
-    <section class="bg-white py-20">
+    <section class="bg-white dark:bg-slate-800 py-20">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ماذا يقول طلابنا</h2>
-          <p class="text-gray-600 text-lg">آراء حقيقية من مجتمعنا التعليمي</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{{ 'HOME.TESTIMONIALS' | translate }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">{{ 'HOME.TESTIMONIALS_DESC' | translate }}</p>
         </div>
         <div class="grid md:grid-cols-3 gap-8">
           @for (t of testimonials; track t.id) {
-            <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-all duration-300">
+            <div class="bg-gray-50 dark:bg-slate-900 rounded-2xl p-8 hover:shadow-lg dark:hover:shadow-slate-900/30 transition-all duration-300">
               <div class="flex items-center gap-1 mb-4">
                 @for (star of [1,2,3,4,5]; track star) {
-                  <svg class="w-5 h-5" [class]="star <= t.rating ? 'text-amber-400' : 'text-gray-300'" fill="currentColor" viewBox="0 0 20 20">
+                  <svg class="w-5 h-5" [class]="star <= t.rating ? 'text-amber-400' : 'text-gray-300 dark:text-gray-600'" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                   </svg>
                 }
               </div>
-              <p class="text-gray-700 mb-6 leading-relaxed">{{ t.content }}</p>
+              <p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">{{ t.content }}</p>
               <div class="flex items-center gap-4">
                 <img [src]="t.avatar" [alt]="t.name" class="w-12 h-12 rounded-full object-cover">
                 <div>
-                  <div class="font-bold text-gray-900">{{ t.name }}</div>
-                  <div class="text-sm text-gray-500">{{ t.role }}</div>
+                  <div class="font-bold text-gray-900 dark:text-white">{{ t.name }}</div>
+                  <div class="text-sm text-gray-500 dark:text-gray-400">{{ t.role }}</div>
                 </div>
               </div>
             </div>
@@ -313,26 +312,26 @@ interface Testimonial {
     </section>
 
     <!-- FAQ -->
-    <section class="bg-gray-50 py-20">
+    <section class="bg-gray-50 dark:bg-slate-900 py-20">
       <div class="container mx-auto px-4 max-w-3xl">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">الأسئلة الشائعة</h2>
-          <p class="text-gray-600 text-lg">إجابات على أكثر الأسئلة شيوعاً</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{{ 'HOME.FAQ_TITLE' | translate }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">{{ 'HOME.FAQ_DESC' | translate }}</p>
         </div>
         <div class="space-y-4">
           @for (faq of faqs; track faq.question; let i = $index) {
-            <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+            <div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm dark:shadow-slate-900/30">
               <button (click)="toggleFaq(i)"
-                      class="w-full flex items-center justify-between p-6 text-right hover:bg-gray-50 transition-colors">
-                <span class="font-bold text-gray-900 text-lg">{{ faq.question }}</span>
-                <svg class="w-5 h-5 text-gray-500 transition-transform duration-300"
+                      class="w-full flex items-center justify-between p-6 text-right hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors">
+                <span class="font-bold text-gray-900 dark:text-white text-lg">{{ faq.question }}</span>
+                <svg class="w-5 h-5 text-gray-500 dark:text-gray-400 transition-transform duration-300"
                      [class.rotate-180]="openFaqIndex() === i"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
               @if (openFaqIndex() === i) {
-                <div class="px-6 pb-6 text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-slate-700 pt-4">
                   {{ faq.answer }}
                 </div>
               }
@@ -347,9 +346,9 @@ interface Testimonial {
       <div class="container mx-auto px-4">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="text-center lg:text-right">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">حمّل التطبيق الآن</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ 'HOME.DOWNLOAD_APP' | translate }}</h2>
             <p class="text-teal-200 text-lg mb-8 leading-relaxed">
-              تعلّم في أي وقت وأي مكان. حمّل تطبيق آفاق واستمتع بتجربة تعلم سلسة على هاتفك.
+              {{ 'HOME.DOWNLOAD_APP_DESC' | translate }}
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a href="#" class="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-xl border border-white/30 transition-all duration-300">
@@ -357,7 +356,7 @@ interface Testimonial {
                   <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                 </svg>
                 <div class="text-right">
-                  <div class="text-xs text-teal-200">حمّل من</div>
+                  <div class="text-xs text-teal-200">{{ 'HOME.DOWNLOAD_FROM' | translate }}</div>
                   <div class="font-bold">App Store</div>
                 </div>
               </a>
@@ -366,7 +365,7 @@ interface Testimonial {
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302c.659.41.659 1.384 0 1.793l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302L5.864 2.658z"/>
                 </svg>
                 <div class="text-right">
-                  <div class="text-xs text-teal-200">حمّل من</div>
+                  <div class="text-xs text-teal-200">{{ 'HOME.DOWNLOAD_FROM' | translate }}</div>
                   <div class="font-bold">Google Play</div>
                 </div>
               </a>
@@ -398,19 +397,19 @@ export class HomeComponent implements OnInit {
   });
 
   stats = [
-    { value: '+500', label: 'أستاذ' },
-    { value: '+10,000', label: 'طالب' },
-    { value: '+5,000', label: 'درس' },
-    { value: '+200', label: 'دورة' },
+    { value: '+500', label: 'HOME.STAT_INSTRUCTORS' },
+    { value: '+10,000', label: 'HOME.STAT_STUDENTS' },
+    { value: '+5,000', label: 'HOME.STAT_LESSONS' },
+    { value: '+200', label: 'HOME.STAT_COURSES' },
   ];
 
   contentTypes = [
-    { icon: '🎬', title: 'فيديوهات', desc: 'دروس مسجلة', bgColor: 'bg-red-100' },
-    { icon: '📝', title: 'تمارين', desc: 'تفاعلية', bgColor: 'bg-teal-100' },
-    { icon: '📖', title: 'مجلات', desc: 'علمية وتربوية', bgColor: 'bg-green-100' },
-    { icon: '🔴', title: 'جلسات مباشرة', desc: 'مع الأساتذة', bgColor: 'bg-purple-100' },
-    { icon: '💬', title: 'منتدى', desc: 'نقاش وتبادل', bgColor: 'bg-yellow-100' },
-    { icon: '📋', title: 'امتحانات', desc: 'تقييم شامل', bgColor: 'bg-orange-100' },
+    { icon: '🎬', title: 'فيديوهات', desc: 'دروس مسجلة', bgColor: 'bg-red-100 dark:bg-red-900/30' },
+    { icon: '📝', title: 'تمارين', desc: 'تفاعلية', bgColor: 'bg-teal-100 dark:bg-teal-900/30' },
+    { icon: '📖', title: 'مجلات', desc: 'علمية وتربوية', bgColor: 'bg-green-100 dark:bg-green-900/30' },
+    { icon: '🔴', title: 'جلسات مباشرة', desc: 'مع الأساتذة', bgColor: 'bg-purple-100 dark:bg-purple-900/30' },
+    { icon: '💬', title: 'منتدى', desc: 'نقاش وتبادل', bgColor: 'bg-yellow-100 dark:bg-yellow-900/30' },
+    { icon: '📋', title: 'امتحانات', desc: 'تقييم شامل', bgColor: 'bg-orange-100 dark:bg-orange-900/30' },
   ];
 
   plans = [

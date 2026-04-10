@@ -1,6 +1,7 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '@core/services/api.service';
 
 interface AdminUser {
@@ -22,75 +23,75 @@ interface PaginatedResponse {
 @Component({
   selector: 'app-admin-users',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   template: `
     <div class="container mx-auto px-4 py-8" dir="rtl">
-      <h1 class="text-2xl font-bold text-gray-900 mb-6">إدارة المستخدمين</h1>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">{{ 'ADMIN.USERS.TITLE' | translate }}</h1>
 
       <!-- Filters -->
       <div class="flex flex-col sm:flex-row gap-4 mb-6">
         <div class="flex-1">
           <input type="text" [ngModel]="search()" (ngModelChange)="search.set($event); loadUsers()"
-            placeholder="ابحث بالاسم أو البريد..."
-            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+            [placeholder]="'ADMIN.USERS.SEARCH_PLACEHOLDER' | translate"
+            class="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
         </div>
         <select [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); loadUsers()"
-          class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
-          <option value="">جميع الأدوار</option>
-          <option value="student">طالب</option>
-          <option value="instructor">أستاذ</option>
-          <option value="parent">ولي أمر</option>
-          <option value="admin">مشرف</option>
+          class="rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+          <option value="">{{ 'ADMIN.USERS.ALL_ROLES' | translate }}</option>
+          <option value="student">{{ 'ROLES.STUDENT' | translate }}</option>
+          <option value="instructor">{{ 'ROLES.INSTRUCTOR' | translate }}</option>
+          <option value="parent">{{ 'ROLES.PARENT' | translate }}</option>
+          <option value="admin">{{ 'ROLES.ADMIN' | translate }}</option>
         </select>
       </div>
 
       <!-- Table -->
-      <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200">
+      <div class="overflow-x-auto bg-white dark:bg-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/30 border border-gray-200 dark:border-slate-700">
         <table class="w-full text-sm">
-          <thead class="bg-gray-50 text-gray-600">
+          <thead class="bg-gray-50 dark:bg-slate-900 text-gray-600 dark:text-gray-400">
             <tr>
-              <th class="px-4 py-3 text-right font-medium">المستخدم</th>
-              <th class="px-4 py-3 text-right font-medium">البريد</th>
-              <th class="px-4 py-3 text-right font-medium">الدور</th>
-              <th class="px-4 py-3 text-right font-medium">الحالة</th>
-              <th class="px-4 py-3 text-right font-medium">تاريخ الانضمام</th>
-              <th class="px-4 py-3 text-right font-medium">إجراءات</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.USER' | translate }}</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.EMAIL' | translate }}</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.ROLE' | translate }}</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.STATUS' | translate }}</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.JOIN_DATE' | translate }}</th>
+              <th class="px-4 py-3 text-right font-medium">{{ 'ADMIN.USERS.TABLE.ACTIONS' | translate }}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody class="divide-y divide-gray-100 dark:divide-slate-700">
             @for (user of users(); track user.id) {
-              <tr class="hover:bg-gray-50 transition">
+              <tr class="hover:bg-gray-50 dark:hover:bg-slate-700 transition">
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-3">
                     <img [src]="user.avatar || 'assets/default-avatar.png'" [alt]="user.first_name"
-                      class="w-9 h-9 rounded-full object-cover bg-gray-200" />
-                    <span class="font-medium text-gray-900">{{ user.first_name }} {{ user.last_name }}</span>
+                      class="w-9 h-9 rounded-full object-cover bg-gray-200 dark:bg-slate-600" />
+                    <span class="font-medium text-gray-900 dark:text-white">{{ user.first_name }} {{ user.last_name }}</span>
                   </div>
                 </td>
-                <td class="px-4 py-3 text-gray-600">{{ user.email }}</td>
+                <td class="px-4 py-3 text-gray-600 dark:text-gray-400">{{ user.email }}</td>
                 <td class="px-4 py-3">
                   <span class="px-2.5 py-1 rounded-full text-xs font-medium"
                     [ngClass]="{
-                      'bg-blue-100 text-blue-700': user.role === 'student',
-                      'bg-purple-100 text-purple-700': user.role === 'instructor',
-                      'bg-amber-100 text-amber-700': user.role === 'parent',
-                      'bg-red-100 text-red-700': user.role === 'admin'
+                      'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400': user.role === 'student',
+                      'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400': user.role === 'instructor',
+                      'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400': user.role === 'parent',
+                      'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400': user.role === 'admin'
                     }">{{ roleLabel(user.role) }}</span>
                 </td>
                 <td class="px-4 py-3">
                   <span class="px-2.5 py-1 rounded-full text-xs font-medium"
-                    [ngClass]="user.is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
-                    {{ user.is_active ? 'نشط' : 'محظور' }}
+                    [ngClass]="user.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'">
+                    {{ user.is_active ? ('COMMON.ACTIVE' | translate) : ('ADMIN.USERS.BANNED' | translate) }}
                   </span>
                 </td>
-                <td class="px-4 py-3 text-gray-600">{{ user.date_joined | date:'yyyy/MM/dd' }}</td>
+                <td class="px-4 py-3 text-gray-600 dark:text-gray-400">{{ user.date_joined | date:'yyyy/MM/dd' }}</td>
                 <td class="px-4 py-3">
                   <button (click)="toggleBan(user)"
                     class="px-3 py-1.5 rounded-lg text-xs font-medium transition"
                     [ngClass]="user.is_active
-                      ? 'bg-red-50 text-red-600 hover:bg-red-100'
-                      : 'bg-green-50 text-green-600 hover:bg-green-100'">
-                    {{ user.is_active ? 'حظر' : 'تفعيل' }}
+                      ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
+                      : 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900/30'">
+                    {{ user.is_active ? ('ADMIN.USERS.BAN' | translate) : ('ADMIN.USERS.ACTIVATE' | translate) }}
                   </button>
                 </td>
               </tr>
@@ -101,13 +102,13 @@ interface PaginatedResponse {
 
       <!-- Pagination -->
       <div class="flex items-center justify-between mt-6">
-        <span class="text-sm text-gray-600">إجمالي: {{ totalCount() }} مستخدم</span>
+        <span class="text-sm text-gray-600 dark:text-gray-400">{{ 'COMMON.TOTAL' | translate }}: {{ totalCount() }} {{ 'ADMIN.USERS.USER_COUNT' | translate }}</span>
         <div class="flex gap-2">
           <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() <= 1"
-            class="px-4 py-2 text-sm rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">السابق</button>
-          <span class="px-4 py-2 text-sm text-gray-700">{{ currentPage() }} / {{ totalPages() }}</span>
+            class="px-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed">{{ 'COMMON.PREVIOUS' | translate }}</button>
+          <span class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ currentPage() }} / {{ totalPages() }}</span>
           <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() >= totalPages()"
-            class="px-4 py-2 text-sm rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">التالي</button>
+            class="px-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed">{{ 'COMMON.NEXT' | translate }}</button>
         </div>
       </div>
     </div>
