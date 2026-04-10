@@ -50,15 +50,27 @@ function getStoredLanguage(): 'ar' | 'fr' | 'en' {
   if (typeof localStorage !== 'undefined') {
     const stored = localStorage.getItem('language');
     if (stored === 'ar' || stored === 'fr' || stored === 'en') {
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = stored;
+        document.documentElement.dir = stored === 'ar' ? 'rtl' : 'ltr';
+      }
       return stored;
     }
+  }
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
   }
   return 'ar';
 }
 
 function getStoredDarkMode(): boolean {
   if (typeof localStorage !== 'undefined') {
-    return localStorage.getItem('darkMode') === 'true';
+    const isDark = localStorage.getItem('darkMode') === 'true';
+    if (isDark && typeof document !== 'undefined') {
+      document.documentElement.classList.add('dark');
+    }
+    return isDark;
   }
   return false;
 }
@@ -99,6 +111,9 @@ export const uiReducer = createReducer(
   on(toggleDarkMode, (state) => {
     const darkMode = !state.darkMode;
     localStorage.setItem('darkMode', String(darkMode));
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', darkMode);
+    }
     return {
       ...state,
       darkMode,
@@ -107,6 +122,9 @@ export const uiReducer = createReducer(
 
   on(setDarkMode, (state, { enabled }) => {
     localStorage.setItem('darkMode', String(enabled));
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', enabled);
+    }
     return {
       ...state,
       darkMode: enabled,
